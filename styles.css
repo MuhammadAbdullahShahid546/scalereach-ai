@@ -6122,9 +6122,8 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
 }
 
 .dola-media-toggle button.selected {
-  color: #222222;
-  background: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  color: #FFFFFF;
+  background: #171717;
 }
 
 .dola-tool-button strong {

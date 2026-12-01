@@ -1268,7 +1268,7 @@
                 <button class="selected" type="button" data-mode="Image" aria-pressed="true">Image</button>
                 <button type="button" data-mode="Video" aria-pressed="false">Video</button>
               </div>
-              <button class="dola-tool-button dola-option-button dola-model-button" type="button"><span aria-hidden="true">✦</span> Model <strong>Seedream 4.5</strong><span aria-hidden="true">›</span></button>
+              <button class="dola-tool-button dola-option-button dola-model-button" type="button"><span aria-hidden="true">✦</span> Model <strong id="dolaModelName">Seedance 4.5</strong><span aria-hidden="true">›</span></button>
               <button class="dola-tool-button dola-option-button dola-ratio-button" type="button"><span aria-hidden="true">☷</span> Aspect ratio <strong>Auto</strong><span aria-hidden="true">›</span></button>
               <button class="dola-tool-button dola-option-button dola-style-button" type="button"><span aria-hidden="true">♧</span> Style <span aria-hidden="true">›</span></button>
               <span class="dola-toolbar-spacer"></span>
@@ -1664,6 +1664,9 @@
         });
       }
 
+      const dolaModelName = document.getElementById('dolaModelName');
+      const dolaModelByMode = { Image: 'Seedance 4.5', Video: 'Seedance 2.5' };
+
       document.querySelectorAll('.dola-media-toggle button').forEach((button) => {
         button.addEventListener('click', () => {
           document.querySelectorAll('.dola-media-toggle button').forEach((option) => {
@@ -1671,7 +1674,8 @@
             option.classList.toggle('selected', selected);
             option.setAttribute('aria-pressed', String(selected));
           });
-          document.getElementById('dolaPrompt').placeholder = `Describe your ${button.dataset.mode.toLowerCase()}`;
+          dolaPrompt.placeholder = `Describe your ${button.dataset.mode.toLowerCase()}`;
+          if (dolaModelName) dolaModelName.textContent = dolaModelByMode[button.dataset.mode] || 'Seedance 4.5';
         });
       });
 
