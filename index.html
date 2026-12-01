@@ -1269,8 +1269,65 @@
                 <button type="button" data-mode="Video" aria-pressed="false">Video</button>
               </div>
               <button class="dola-tool-button dola-option-button dola-model-button" type="button"><span aria-hidden="true">✦</span> Model <strong id="dolaModelName">Seedance 4.5</strong><span aria-hidden="true">›</span></button>
-              <button class="dola-tool-button dola-option-button dola-ratio-button" type="button"><span aria-hidden="true">☷</span> Aspect ratio <strong>Auto</strong><span aria-hidden="true">›</span></button>
-              <button class="dola-tool-button dola-option-button dola-style-button" type="button"><span aria-hidden="true">♧</span> Style <span aria-hidden="true">›</span></button>
+              <div class="dola-dropdown-wrap dola-video-only">
+                <button class="dola-tool-button dola-option-button" id="dolaVideoRatioButton" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">☷</span> <strong id="dolaVideoRatioValue">Auto</strong> · <strong id="dolaVideoDurationValue">10s</strong><span aria-hidden="true">›</span></button>
+                <div class="dola-popover dola-video-ratio-menu" id="dolaVideoRatioMenu" role="listbox" aria-label="Aspect ratio and duration" hidden>
+                  <p class="dola-popover-title">Aspect ratio</p>
+                  <div class="dola-ratio-grid">
+                    <button class="dola-ratio-option selected" type="button" role="option" aria-selected="true" data-ratio="Auto"><span class="dola-ratio-shape shape-auto" aria-hidden="true"></span>Auto</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="3:4"><span class="dola-ratio-shape shape-3-4" aria-hidden="true"></span>3:4</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="4:3"><span class="dola-ratio-shape shape-4-3" aria-hidden="true"></span>4:3</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="9:16"><span class="dola-ratio-shape shape-9-16" aria-hidden="true"></span>9:16</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="16:9"><span class="dola-ratio-shape shape-16-9" aria-hidden="true"></span>16:9</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="1:1"><span class="dola-ratio-shape shape-1-1" aria-hidden="true"></span>1:1</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="21:9"><span class="dola-ratio-shape shape-21-9" aria-hidden="true"></span>21:9</button>
+                  </div>
+                  <div class="dola-duration-block">
+                    <div class="dola-duration-header">
+                      <p class="dola-popover-title">Duration</p>
+                      <span class="dola-duration-value" id="dolaDurationValue">10s</span>
+                    </div>
+                    <input class="dola-duration-slider" id="dolaDurationSlider" type="range" min="4" max="10" step="1" value="10" aria-label="Video duration in seconds">
+                    <div class="dola-duration-scale" aria-hidden="true"><span>4s</span><span>10s</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="dola-dropdown-wrap dola-image-only dola-ratio-wrap">
+                <button class="dola-tool-button dola-option-button dola-ratio-button" id="dolaRatioButton" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">☷</span> Aspect ratio <strong id="dolaRatioValue">Auto</strong><span aria-hidden="true">›</span></button>
+                <div class="dola-popover dola-ratio-menu" id="dolaRatioMenu" role="listbox" aria-label="Aspect ratio" hidden>
+                  <p class="dola-popover-title">Aspect ratio</p>
+                  <div class="dola-ratio-grid">
+                    <button class="dola-ratio-option selected" type="button" role="option" aria-selected="true" data-ratio="Auto"><span class="dola-ratio-shape shape-auto" aria-hidden="true"></span>Auto</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="9:16"><span class="dola-ratio-shape shape-9-16" aria-hidden="true"></span>9:16</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="2:3"><span class="dola-ratio-shape shape-2-3" aria-hidden="true"></span>2:3</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="3:4"><span class="dola-ratio-shape shape-3-4" aria-hidden="true"></span>3:4</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="1:1"><span class="dola-ratio-shape shape-1-1" aria-hidden="true"></span>1:1</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="4:3"><span class="dola-ratio-shape shape-4-3" aria-hidden="true"></span>4:3</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="3:2"><span class="dola-ratio-shape shape-3-2" aria-hidden="true"></span>3:2</button>
+                    <button class="dola-ratio-option" type="button" role="option" aria-selected="false" data-ratio="16:9"><span class="dola-ratio-shape shape-16-9" aria-hidden="true"></span>16:9</button>
+                  </div>
+                </div>
+              </div>
+              <div class="dola-dropdown-wrap dola-image-only dola-style-wrap">
+                <button class="dola-tool-button dola-option-button dola-style-button" id="dolaStyleButton" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">♧</span> Style <span aria-hidden="true">›</span></button>
+                <div class="dola-popover dola-style-menu" id="dolaStyleMenu" role="listbox" aria-label="Style" hidden>
+                  <p class="dola-popover-title">Style</p>
+                  <div class="dola-style-list">
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Portraits"><span aria-hidden="true">🖼️</span>Portraits</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Landscape"><span aria-hidden="true">🌄</span>Landscape</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Anime"><span aria-hidden="true">👾</span>Anime</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="3D"><span aria-hidden="true">🧊</span>3D</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Cyberpunk"><span aria-hidden="true">🌃</span>Cyberpunk</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Oil Painting"><span aria-hidden="true">🎨</span>Oil Painting</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Watercolor"><span aria-hidden="true">🖌️</span>Watercolor</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Flat Illustration"><span aria-hidden="true">⬜</span>Flat Illustration</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Children's Drawing"><span aria-hidden="true">✏️</span>Children's Drawing</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Pixel"><span aria-hidden="true">🕹️</span>Pixel</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Colored Pencil"><span aria-hidden="true">🖊️</span>Colored Pencil</button>
+                    <button class="dola-style-option" type="button" role="option" aria-selected="false" data-style="Ink Wash"><span aria-hidden="true">🖤</span>Ink Wash</button>
+                  </div>
+                </div>
+              </div>
               <span class="dola-toolbar-spacer"></span>
               <button class="dola-send-button" type="submit" aria-label="Create from prompt">↑</button>
             </div>
@@ -1676,10 +1733,104 @@
           });
           dolaPrompt.placeholder = `Describe your ${button.dataset.mode.toLowerCase()}`;
           if (dolaModelName) dolaModelName.textContent = dolaModelByMode[button.dataset.mode] || 'Seedance 4.5';
+          if (button.dataset.mode === 'Video') closeDolaPopovers();
+          if (dolaComposer) dolaComposer.classList.toggle('mode-video', button.dataset.mode === 'Video');
         });
       });
 
       const dolaComposer = document.getElementById('dolaComposer');
+      const dolaRatioButton = document.getElementById('dolaRatioButton');
+      const dolaRatioMenu = document.getElementById('dolaRatioMenu');
+      const dolaRatioValue = document.getElementById('dolaRatioValue');
+      const dolaStyleButton = document.getElementById('dolaStyleButton');
+      const dolaStyleMenu = document.getElementById('dolaStyleMenu');
+      const dolaVideoRatioButton = document.getElementById('dolaVideoRatioButton');
+      const dolaVideoRatioMenu = document.getElementById('dolaVideoRatioMenu');
+      const dolaVideoRatioValue = document.getElementById('dolaVideoRatioValue');
+      const dolaVideoDurationValue = document.getElementById('dolaVideoDurationValue');
+      const dolaDurationSlider = document.getElementById('dolaDurationSlider');
+      const dolaDurationValue = document.getElementById('dolaDurationValue');
+
+      const closeDolaPopovers = () => {
+        [dolaRatioMenu, dolaStyleMenu, dolaVideoRatioMenu].forEach((menu) => { if (menu) menu.hidden = true; });
+        [dolaRatioButton, dolaStyleButton, dolaVideoRatioButton].forEach((button) => { if (button) button.setAttribute('aria-expanded', 'false'); });
+      };
+
+      if (dolaRatioButton && dolaRatioMenu) {
+        dolaRatioButton.addEventListener('click', () => {
+          const willOpen = dolaRatioMenu.hidden;
+          closeDolaPopovers();
+          dolaRatioMenu.hidden = !willOpen;
+          dolaRatioButton.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        dolaRatioMenu.querySelectorAll('.dola-ratio-option').forEach((option) => {
+          option.addEventListener('click', () => {
+            dolaRatioMenu.querySelectorAll('.dola-ratio-option').forEach((other) => {
+              other.classList.toggle('selected', other === option);
+              other.setAttribute('aria-selected', String(other === option));
+            });
+            dolaRatioValue.textContent = option.dataset.ratio;
+            closeDolaPopovers();
+          });
+        });
+      }
+
+      if (dolaVideoRatioButton && dolaVideoRatioMenu) {
+        dolaVideoRatioButton.addEventListener('click', () => {
+          const willOpen = dolaVideoRatioMenu.hidden;
+          closeDolaPopovers();
+          dolaVideoRatioMenu.hidden = !willOpen;
+          dolaVideoRatioButton.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        dolaVideoRatioMenu.querySelectorAll('.dola-ratio-option').forEach((option) => {
+          option.addEventListener('click', () => {
+            dolaVideoRatioMenu.querySelectorAll('.dola-ratio-option').forEach((other) => {
+              other.classList.toggle('selected', other === option);
+              other.setAttribute('aria-selected', String(other === option));
+            });
+            dolaVideoRatioValue.textContent = option.dataset.ratio;
+          });
+        });
+
+        if (dolaDurationSlider && dolaDurationValue && dolaVideoDurationValue) {
+          dolaDurationSlider.addEventListener('input', () => {
+            const durationLabel = `${dolaDurationSlider.value}s`;
+            dolaDurationValue.textContent = durationLabel;
+            dolaVideoDurationValue.textContent = durationLabel;
+          });
+        }
+      }
+
+      if (dolaStyleButton && dolaStyleMenu) {
+        dolaStyleButton.addEventListener('click', () => {
+          const willOpen = dolaStyleMenu.hidden;
+          closeDolaPopovers();
+          dolaStyleMenu.hidden = !willOpen;
+          dolaStyleButton.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        dolaStyleMenu.querySelectorAll('.dola-style-option').forEach((option) => {
+          option.addEventListener('click', () => {
+            dolaStyleMenu.querySelectorAll('.dola-style-option').forEach((other) => {
+              other.classList.toggle('selected', other === option);
+              other.setAttribute('aria-selected', String(other === option));
+            });
+            dolaStyleButton.childNodes[1].textContent = ` ${option.dataset.style} `;
+            closeDolaPopovers();
+          });
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.dola-dropdown-wrap')) closeDolaPopovers();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeDolaPopovers();
+      });
+
       if (dolaComposer) {
         dolaComposer.addEventListener('submit', (event) => {
           event.preventDefault();
