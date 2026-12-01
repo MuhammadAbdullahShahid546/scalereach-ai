@@ -1239,9 +1239,9 @@
       </div>
 
       <div class="dola-side-section dola-recents">
-        <p class="dola-section-label">Video history</p>
+        <p class="dola-section-label">Recents</p>
         <div class="dola-history-list dola-video-history" id="dolaVideoHistory" aria-live="polite">
-          <p class="dola-history-empty">Generated videos will appear here.</p>
+          <p class="dola-history-empty">Your chats will appear here.</p>
         </div>
       </div>
     </aside>
@@ -1251,19 +1251,24 @@
         <button class="dola-icon-button dola-sidebar-toggle" id="dolaSidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">◧</button>
         <button class="dola-icon-button" type="button" aria-label="New creation">▱</button>
       </header>
-      <div class="dola-workspace-scroll">
-        <div class="dola-create-content">
-          <header class="dola-page-heading">
-            <h1>AI Creation</h1>
-            <p>From inspiration to creation</p>
-          </header>
-
-          <form class="dola-composer" id="dolaComposer">
+      <div class="dola-chat-scroll" id="dolaChatScroll">
+        <div class="dola-chat-thread" id="dolaChatThread">
+          <p class="dola-chat-empty">Describe a video to get started.</p>
+        </div>
+      </div>
+      <form class="dola-composer dola-chat-composer" id="dolaComposer">
             <label class="sr-only" for="dolaPrompt">Describe your image</label>
             <textarea class="dola-prompt" id="dolaPrompt" placeholder="Describe your image" rows="2"></textarea>
+            <div class="dola-ref-chip hidden" id="dolaRefChip">
+              <img class="dola-ref-thumb" id="dolaRefThumb" alt="Character reference preview">
+              <span class="dola-ref-label">Character reference</span>
+              <button class="dola-ref-remove" id="dolaRefRemove" type="button" aria-label="Remove character reference">&times;</button>
+            </div>
             <div class="dola-composer-toolbar">
               <button class="dola-tool-button dola-add-button" type="button" aria-label="Add attachment">+</button>
               <span class="dola-toolbar-divider" aria-hidden="true"></span>
+              <button class="dola-tool-button dola-ref-button" id="dolaRefButton" type="button" aria-label="Upload character reference" title="Upload Character Reference"><span aria-hidden="true">👤</span></button>
+              <input type="file" id="dolaRefInput" class="hidden-input" accept="image/png,image/jpeg,image/webp">
               <div class="dola-media-toggle" role="group" aria-label="Creation type">
                 <button class="selected" type="button" data-mode="Image" aria-pressed="true">Image</button>
                 <button type="button" data-mode="Video" aria-pressed="false">Video</button>
@@ -1332,13 +1337,6 @@
               <button class="dola-send-button" type="submit" aria-label="Create from prompt">↑</button>
             </div>
           </form>
-
-          <section class="dola-video-viewer" id="dolaVideoViewer" aria-live="polite" aria-label="Video preview">
-            <p class="dola-viewer-empty">Select a generated video from history to preview it.</p>
-          </section>
-          <section class="dola-gallery" id="dolaGallery" aria-label="Generated creations"></section>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -1516,10 +1514,11 @@
       const founderPasscodeInput = document.getElementById('founderPasscodeInput');
       const dolaDashboard = document.getElementById('dolaDashboard');
       const dolaPrompt = document.getElementById('dolaPrompt');
-      const dolaVideoHistory = document.getElementById('dolaVideoHistory');
-      const dolaVideoViewer = document.getElementById('dolaVideoViewer');
-      const videoHistoryStorageKey = 'dola-video-generation-history';
-      let videoHistory = [];
+      const dolaChatHistory = document.getElementById('dolaVideoHistory');
+      const dolaChatScroll = document.getElementById('dolaChatScroll');
+      const dolaChatThread = document.getElementById('dolaChatThread');
+      const chatStorageKey = 'dola-chat-history';
+      let chatEntries = [];
       const normalPasscodeTitle = 'Re-enter your passcode';
 
       const createVideoPoster = (prompt) => {
@@ -1564,51 +1563,124 @@
         return canvas.toDataURL('image/jpeg', 0.72);
       };
 
-      const loadVideoHistory = () => {
+      const STOP_WORDS = new Set([
+        'a', 'an', 'the', 'of', 'in', 'on', 'with', 'and', 'to', 'for', 'at',
+        'video', 'make', 'create', 'generate', 'please', 'some', 'my', 'is',
+        'are', 'be', 'show', 'me', 'clip', 'footage', 'shot'
+      ]);
+
+      // Short 2-3 word sidebar title from the prompt's main subject words.
+      const deriveChatTitle = (prompt) => {
+        const words = prompt.split(/\s+/).filter((word) => word.length > 1);
+        const meaningful = words.filter((word) => !STOP_WORDS.has(word.toLowerCase()));
+        const chosen = (meaningful.length ? meaningful : words).slice(0, 3);
+        return chosen.join(' ').slice(0, 40) || 'New video';
+      };
+
+      const loadChatEntries = () => {
         try {
-          const savedHistory = JSON.parse(localStorage.getItem(videoHistoryStorageKey) || '[]');
-          videoHistory = Array.isArray(savedHistory) ? savedHistory.filter((item) =>
+          const saved = JSON.parse(localStorage.getItem(chatStorageKey) || '[]');
+          chatEntries = Array.isArray(saved) ? saved.filter((item) =>
             item && typeof item.id === 'string' && typeof item.prompt === 'string' &&
-            typeof item.createdAt === 'string' && typeof item.thumbnail === 'string' &&
-            item.thumbnail.startsWith('data:image/jpeg;base64,')
+            typeof item.title === 'string' && typeof item.createdAt === 'string'
           ) : [];
         } catch {
-          videoHistory = [];
+          chatEntries = [];
         }
       };
 
-      const showVideoPreview = (item) => {
-        dolaPrompt.value = item.prompt;
-        dolaVideoViewer.replaceChildren();
-        const thumbnail = document.createElement('img');
-        thumbnail.className = 'dola-video-preview-image';
-        thumbnail.src = item.thumbnail;
-        thumbnail.alt = `Preview for ${item.prompt}`;
-        const details = document.createElement('div');
-        details.className = 'dola-video-preview-details';
-        const title = document.createElement('strong');
-        title.textContent = item.prompt;
-        const note = document.createElement('span');
-        note.textContent = 'Local demo preview · no video-generation service connected';
-        details.append(title, note);
-        dolaVideoViewer.append(thumbnail, details);
+      const persistChatEntries = () => {
+        try {
+          localStorage.setItem(chatStorageKey, JSON.stringify(chatEntries));
+        } catch {
+          const storageNotice = document.createElement('p');
+          storageNotice.className = 'dola-history-empty';
+          storageNotice.textContent = 'Browser storage is unavailable. This chat is available until you leave this page.';
+          dolaChatHistory.prepend(storageNotice);
+        }
       };
 
-      const renderVideoHistory = () => {
-        dolaVideoHistory.replaceChildren();
-        if (!videoHistory.length) {
+      const scrollChatToBottom = () => {
+        dolaChatScroll.scrollTop = dolaChatScroll.scrollHeight;
+      };
+
+      const appendUserMessage = (text) => {
+        const row = document.createElement('div');
+        row.className = 'dola-chat-row is-user';
+        const bubble = document.createElement('div');
+        bubble.className = 'dola-chat-bubble user';
+        bubble.textContent = text;
+        row.append(bubble);
+        dolaChatThread.append(row);
+        scrollChatToBottom();
+      };
+
+      const appendAiMessage = (text) => {
+        const row = document.createElement('div');
+        row.className = 'dola-chat-row is-ai';
+        const bubble = document.createElement('div');
+        bubble.className = 'dola-chat-bubble ai';
+        bubble.textContent = text;
+        row.append(bubble);
+        dolaChatThread.append(row);
+        scrollChatToBottom();
+        return bubble;
+      };
+
+      const appendSpinnerMessage = () => {
+        const row = document.createElement('div');
+        row.className = 'dola-chat-row is-ai';
+        const bubble = document.createElement('div');
+        bubble.className = 'dola-chat-bubble ai loading';
+        const spinner = document.createElement('span');
+        spinner.className = 'dola-render-spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        bubble.append(spinner);
+        row.append(bubble);
+        dolaChatThread.append(row);
+        scrollChatToBottom();
+        return row;
+      };
+
+      const buildVideoBlock = (videoUrl, promptText) => {
+        const video = document.createElement('video');
+        video.className = 'dola-video-player';
+        video.src = videoUrl;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', `Generated video: ${promptText}`);
+
+        const actions = document.createElement('div');
+        actions.className = 'dola-chat-video-actions';
+        const downloadLink = document.createElement('a');
+        downloadLink.className = 'dola-download-btn';
+        downloadLink.href = videoUrl;
+        downloadLink.download = `${promptText.slice(0, 40).replace(/[^\w-]+/g, '-') || 'video'}.mp4`;
+        downloadLink.textContent = '⬇ Download';
+        actions.append(downloadLink);
+
+        const block = document.createElement('div');
+        block.className = 'dola-chat-video-block';
+        block.append(video, actions);
+        return block;
+      };
+
+      const renderChatHistory = () => {
+        dolaChatHistory.replaceChildren();
+        if (!chatEntries.length) {
           const emptyMessage = document.createElement('p');
           emptyMessage.className = 'dola-history-empty';
-          emptyMessage.textContent = 'Generated videos will appear here.';
-          dolaVideoHistory.append(emptyMessage);
+          emptyMessage.textContent = 'Your chats will appear here.';
+          dolaChatHistory.append(emptyMessage);
           return;
         }
 
-        videoHistory.forEach((item) => {
+        chatEntries.forEach((item) => {
           const historyButton = document.createElement('button');
           historyButton.className = 'dola-history-card';
           historyButton.type = 'button';
-          historyButton.setAttribute('aria-label', `Load ${item.prompt}`);
+          historyButton.setAttribute('aria-label', `Open chat ${item.title}`);
           const thumbnail = document.createElement('img');
           thumbnail.className = 'dola-history-thumbnail';
           thumbnail.src = item.thumbnail;
@@ -1616,20 +1688,61 @@
           const metadata = document.createElement('span');
           metadata.className = 'dola-history-metadata';
           const title = document.createElement('strong');
-          title.textContent = item.prompt;
+          title.textContent = item.title;
           const date = document.createElement('time');
           date.dateTime = item.createdAt;
           date.textContent = new Date(item.createdAt).toLocaleString();
           metadata.append(title, date);
           historyButton.append(thumbnail, metadata);
-          historyButton.addEventListener('click', () => showVideoPreview(item));
-          dolaVideoHistory.append(historyButton);
+          historyButton.addEventListener('click', () => {
+            renderChatThread([item]);
+            scrollChatToBottom();
+          });
+          dolaChatHistory.append(historyButton);
         });
       };
 
+      const renderChatThread = (entries) => {
+        dolaChatThread.replaceChildren();
+        if (!entries.length) {
+          const empty = document.createElement('p');
+          empty.className = 'dola-chat-empty';
+          empty.textContent = 'Describe a video to get started.';
+          dolaChatThread.append(empty);
+          return;
+        }
+
+        entries.forEach((item) => {
+          appendUserMessage(item.prompt);
+          appendAiMessage(item.readyText || 'Your video is ready.');
+          if (item.videoUrl) {
+            const row = document.createElement('div');
+            row.className = 'dola-chat-row is-ai';
+            row.append(buildVideoBlock(item.videoUrl, item.prompt));
+            dolaChatThread.append(row);
+          } else if (item.thumbnail) {
+            const row = document.createElement('div');
+            row.className = 'dola-chat-row is-ai';
+            const bubble = document.createElement('div');
+            bubble.className = 'dola-chat-bubble ai';
+            const poster = document.createElement('img');
+            poster.className = 'dola-video-preview-image';
+            poster.src = item.thumbnail;
+            poster.alt = `Preview for ${item.prompt}`;
+            const note = document.createElement('span');
+            note.textContent = 'Local demo preview · no video-generation service connected';
+            bubble.append(poster, note);
+            row.append(bubble);
+            dolaChatThread.append(row);
+          }
+        });
+        scrollChatToBottom();
+      };
+
       const initializeVideoHistory = () => {
-        loadVideoHistory();
-        renderVideoHistory();
+        loadChatEntries();
+        renderChatHistory();
+        renderChatThread(chatEntries);
       };
       const passcodeErrorMessage = 'SHUT THE FU*K UP GET OUT FROM HERE';
 
@@ -1738,6 +1851,41 @@
         });
       });
 
+      // --- Character reference upload (image-to-video consistency) ---
+      const dolaRefButton = document.getElementById('dolaRefButton');
+      const dolaRefInput = document.getElementById('dolaRefInput');
+      const dolaRefChip = document.getElementById('dolaRefChip');
+      const dolaRefThumb = document.getElementById('dolaRefThumb');
+      const dolaRefRemove = document.getElementById('dolaRefRemove');
+      let referenceImageData = null;
+
+      if (dolaRefButton && dolaRefInput && dolaRefChip && dolaRefThumb && dolaRefRemove) {
+        dolaRefButton.addEventListener('click', () => dolaRefInput.click());
+
+        dolaRefInput.addEventListener('change', () => {
+          const file = dolaRefInput.files && dolaRefInput.files[0];
+          if (!file) return;
+          if (file.size > 4 * 1024 * 1024) {
+            dolaPrompt.value = 'Reference image must be under 4 MB.';
+            dolaRefInput.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            referenceImageData = reader.result;
+            dolaRefThumb.src = referenceImageData;
+            dolaRefChip.classList.remove('hidden');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        dolaRefRemove.addEventListener('click', () => {
+          referenceImageData = null;
+          dolaRefInput.value = '';
+          dolaRefChip.classList.add('hidden');
+        });
+      }
+
       const dolaComposer = document.getElementById('dolaComposer');
       const dolaRatioButton = document.getElementById('dolaRatioButton');
       const dolaRatioMenu = document.getElementById('dolaRatioMenu');
@@ -1832,7 +1980,7 @@
       });
 
       if (dolaComposer) {
-        dolaComposer.addEventListener('submit', (event) => {
+        dolaComposer.addEventListener('submit', async (event) => {
           event.preventDefault();
           const promptText = dolaPrompt.value.trim();
           if (!promptText) {
@@ -1842,37 +1990,168 @@
 
           const selectedMode = dolaComposer.querySelector('.dola-media-toggle button.selected')?.dataset.mode;
           if (selectedMode !== 'Video') {
-            dolaVideoViewer.replaceChildren();
-            const imageNotice = document.createElement('p');
-            imageNotice.className = 'dola-viewer-empty';
-            imageNotice.textContent = 'Image generation is not connected yet. Select Video to save a local demo entry.';
-            dolaVideoViewer.append(imageNotice);
+            appendUserMessage(promptText);
+            appendAiMessage('Image generation is not connected yet. Select Video to generate.');
             return;
           }
 
-          const videoItem = {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-            prompt: promptText,
-            createdAt: new Date().toISOString(),
-            thumbnail: createVideoPoster(promptText)
-          };
-          videoHistory.unshift(videoItem);
-          videoHistory = videoHistory.slice(0, 50);
-
-          try {
-            localStorage.setItem(videoHistoryStorageKey, JSON.stringify(videoHistory));
-            renderVideoHistory();
-            showVideoPreview(videoItem);
-          } catch {
-            renderVideoHistory();
-            showVideoPreview(videoItem);
-            const storageNotice = document.createElement('p');
-            storageNotice.className = 'dola-history-empty';
-            storageNotice.textContent = 'Browser storage is unavailable. This video is available until you leave this page.';
-            dolaVideoHistory.prepend(storageNotice);
-          }
+          dolaPrompt.value = '';
+          await startChatGeneration(promptText);
         });
       }
+
+      // --- Chat-driven video generation: submit, poll every 5s, reply in thread ---
+      const HIGH_VOLUME_ERROR = 'Our AI is currently processing high volumes. Please try again in a moment.';
+      const QUEUED_MESSAGE = 'The video will be generated using the Seedance 2.5 model. It will use 2 points and be ready in 5 minutes. I\'ll let you know when it\'s done.';
+      const READY_MESSAGE = 'Your video is ready.';
+      const POLL_INTERVAL_MS = 5000;
+      const MAX_POLL_ATTEMPTS = 150; // ~12.5 minutes
+
+      const setSendButtonBusy = (busy) => {
+        const button = dolaComposer.querySelector('.dola-send-button');
+        if (!button) return;
+        button.disabled = busy;
+        button.setAttribute('aria-busy', String(busy));
+        if (busy) {
+          button.dataset.originalLabel = button.getAttribute('aria-label') || 'Create from prompt';
+          button.textContent = '···';
+          button.setAttribute('aria-label', 'Generating... Please wait');
+          button.title = 'Generating... Please wait';
+        } else {
+          button.textContent = '↑';
+          button.setAttribute('aria-label', button.dataset.originalLabel || 'Create from prompt');
+          button.removeAttribute('title');
+        }
+      };
+
+      const saveChatEntry = (promptText, thumbnail, videoUrl) => {
+        const entry = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          title: deriveChatTitle(promptText),
+          prompt: promptText,
+          createdAt: new Date().toISOString(),
+          thumbnail,
+          videoUrl: videoUrl || undefined
+        };
+        chatEntries.push(entry);
+        chatEntries = chatEntries.slice(-50);
+        persistChatEntries();
+        renderChatHistory();
+        return entry;
+      };
+
+      const finishChatGeneration = (promptText, videoUrl) => {
+        const thumbnail = createVideoPoster(promptText);
+        const entry = saveChatEntry(promptText, thumbnail, videoUrl);
+
+        if (videoUrl) {
+          const row = document.createElement('div');
+          row.className = 'dola-chat-row is-ai';
+          row.append(buildVideoBlock(videoUrl, promptText));
+          dolaChatThread.append(row);
+        } else {
+          appendAiMessage('Local demo preview · no video-generation service connected.');
+          const row = document.createElement('div');
+          row.className = 'dola-chat-row is-ai';
+          const bubble = document.createElement('div');
+          bubble.className = 'dola-chat-bubble ai';
+          const poster = document.createElement('img');
+          poster.className = 'dola-video-preview-image';
+          poster.src = thumbnail;
+          poster.alt = `Preview for ${promptText}`;
+          bubble.append(poster);
+          row.append(bubble);
+          dolaChatThread.append(row);
+        }
+        scrollChatToBottom();
+        return entry;
+      };
+
+      const pollVideoStatus = async (taskId) => {
+        for (let attempt = 0; attempt < MAX_POLL_ATTEMPTS; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+          let statusResponse;
+          try {
+            statusResponse = await fetch(`/api/video-status?taskId=${encodeURIComponent(taskId)}`);
+          } catch {
+            continue; // transient network hiccup: keep polling
+          }
+          if (!statusResponse.ok) continue;
+          const statusData = await statusResponse.json();
+          if (statusData.status === 'completed' && statusData.videoUrl) {
+            return statusData.videoUrl;
+          }
+        }
+        return null;
+      };
+
+      const startChatGeneration = async (promptText) => {
+        setSendButtonBusy(true);
+        appendUserMessage(promptText);
+        appendAiMessage(QUEUED_MESSAGE);
+        const spinnerRow = appendSpinnerMessage();
+
+        const ratioValue = document.getElementById('dolaVideoRatioValue')?.textContent || 'Auto';
+        const durationValue = parseInt(document.getElementById('dolaVideoDurationValue')?.textContent || '10', 10);
+
+        const failWithError = (message) => {
+          spinnerRow.remove();
+          const row = document.createElement('div');
+          row.className = 'dola-chat-row is-ai';
+          const bubble = document.createElement('div');
+          bubble.className = 'dola-chat-bubble ai error';
+          bubble.setAttribute('role', 'alert');
+          bubble.textContent = message;
+          row.append(bubble);
+          dolaChatThread.append(row);
+          scrollChatToBottom();
+        };
+
+        try {
+          const response = await fetch('/api/generate-video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              prompt: promptText,
+              duration: durationValue,
+              aspectRatio: ratioValue,
+              referenceImage: referenceImageData || undefined
+            })
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            failWithError(data.error || HIGH_VOLUME_ERROR);
+            return;
+          }
+
+          if (data.status === 'completed' && data.videoUrl) {
+            spinnerRow.remove();
+            appendAiMessage(READY_MESSAGE);
+            finishChatGeneration(promptText, data.videoUrl);
+            return;
+          }
+
+          if (data.status === 'processing' && data.taskId) {
+            const videoUrl = await pollVideoStatus(data.taskId);
+            spinnerRow.remove();
+            if (videoUrl) {
+              appendAiMessage(READY_MESSAGE);
+              finishChatGeneration(promptText, videoUrl);
+            } else {
+              failWithError('The render is taking longer than expected. Please try again in a moment.');
+            }
+            return;
+          }
+
+          failWithError(HIGH_VOLUME_ERROR);
+        } catch {
+          failWithError(HIGH_VOLUME_ERROR);
+        } finally {
+          setSendButtonBusy(false);
+        }
+      };
 
       const nav = document.getElementById('mainHeaderBar');
       const scrollEl = document.querySelector('.content-scroll-container') || window;
