@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261125_livecaptions_v25">
+  <link rel="stylesheet" href="styles.css?v=20261125_scannerblue_v26">
 </head>
 <body class="dashboard-body">
 
@@ -89,7 +89,7 @@
               
               <!-- 3D Perspective Tilt Wrapper -->
               <div class="hero-logo-wrapper" id="heroLogoWrapper">
-                <img src="scalereach_logo_transparent.png?v=20261124_v1" alt="ScaleReach AI" class="hero-scalereach-raw-logo" draggable="false">
+                <img src="logo.svg" alt="ScaleReach Logo" class="hero-scalereach-raw-logo" draggable="false" style="width: 100%; max-width: 280px;">
                 <!-- Cursor-following Specular Glare / Light Reflection -->
                 <div class="hero-logo-light-reflection" id="heroLogoReflection"></div>
               </div>
@@ -142,8 +142,10 @@
                 <!-- Left Column: Founder Photo & Title -->
                 <div class="mindset-founder-col">
                   <div class="mindset-photo-frame">
-                    <img src="founder_profile.jpg?v=20261124_v1" alt="Muhammad Abdullah Shahid - Founder of ScaleReach" class="mindset-founder-photo">
-                    <div class="mindset-photo-badge">Founder of ScaleReach</div>
+                    <button class="mindset-photo-trigger" id="founderPasswordTrigger" type="button" aria-label="Open password entry">
+                      <img src="founder_profile.jpg?v=20261124_v1" alt="" class="mindset-founder-photo">
+                    </button>
+                    <div class="mindset-photo-badge" aria-hidden="true">Founder of ScaleReach</div>
                   </div>
                   <h3 class="mindset-founder-name">Muhammad Abdullah Shahid</h3>
                   <div class="mindset-founder-role">Founder of ScaleReach &amp; AI Strategist</div>
@@ -1215,6 +1217,81 @@
 
   </div>
 
+  <main class="dola-dashboard" id="dolaDashboard" hidden>
+    <aside class="dola-sidebar" id="dolaSidebar" aria-label="Main navigation">
+      <div class="dola-brand-row">
+        <img src="sora-icon.png" alt="Sora Logo" class="sora-logo-img">
+        <span class="dola-brand-name">Sora</span>
+        <button class="dola-icon-button dola-search-button" type="button" aria-label="Search">⌕</button>
+      </div>
+
+      <nav class="dola-main-nav" aria-label="Main menu">
+        <button class="dola-nav-item" type="button"><span aria-hidden="true">◷</span>New Chat</button>
+        <button class="dola-nav-item" type="button"><span aria-hidden="true">◷</span>Scheduled Tasks</button>
+        <button class="dola-nav-item active" type="button" aria-current="page"><span aria-hidden="true">⊞</span>AI Creation</button>
+        <button class="dola-nav-item" type="button"><span aria-hidden="true">▢</span>Library <small>New</small></button>
+        <button class="dola-nav-item" type="button"><span aria-hidden="true">◇</span>Skills · Connectors</button>
+      </nav>
+
+      <div class="dola-side-section">
+        <p class="dola-section-label">Pinned</p>
+        <button class="dola-history-item" type="button"><span aria-hidden="true">▢</span>Main chat</button>
+      </div>
+
+      <div class="dola-side-section dola-recents">
+        <p class="dola-section-label">Video history</p>
+        <div class="dola-history-list dola-video-history" id="dolaVideoHistory" aria-live="polite">
+          <p class="dola-history-empty">Generated videos will appear here.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="dola-workspace" aria-label="AI Creation workspace">
+      <header class="dola-topbar">
+        <button class="dola-icon-button dola-sidebar-toggle" id="dolaSidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">◧</button>
+        <button class="dola-icon-button" type="button" aria-label="New creation">▱</button>
+      </header>
+      <div class="dola-workspace-scroll">
+        <div class="dola-create-content">
+          <header class="dola-page-heading">
+            <h1>AI Creation</h1>
+            <p>From inspiration to creation</p>
+          </header>
+
+          <form class="dola-composer" id="dolaComposer">
+            <label class="sr-only" for="dolaPrompt">Describe your image</label>
+            <textarea class="dola-prompt" id="dolaPrompt" placeholder="Describe your image" rows="2"></textarea>
+            <div class="dola-composer-toolbar">
+              <button class="dola-tool-button dola-add-button" type="button" aria-label="Add attachment">+</button>
+              <span class="dola-toolbar-divider" aria-hidden="true"></span>
+              <div class="dola-media-toggle" role="group" aria-label="Creation type">
+                <button class="selected" type="button" data-mode="Image" aria-pressed="true">Image</button>
+                <button type="button" data-mode="Video" aria-pressed="false">Video</button>
+              </div>
+              <button class="dola-tool-button dola-option-button dola-model-button" type="button"><span aria-hidden="true">✦</span> Model <strong>Seedream 4.5</strong><span aria-hidden="true">›</span></button>
+              <button class="dola-tool-button dola-option-button dola-ratio-button" type="button"><span aria-hidden="true">☷</span> Aspect ratio <strong>Auto</strong><span aria-hidden="true">›</span></button>
+              <button class="dola-tool-button dola-option-button dola-style-button" type="button"><span aria-hidden="true">♧</span> Style <span aria-hidden="true">›</span></button>
+              <span class="dola-toolbar-spacer"></span>
+              <button class="dola-send-button" type="submit" aria-label="Create from prompt">↑</button>
+            </div>
+          </form>
+
+          <section class="dola-video-viewer" id="dolaVideoViewer" aria-live="polite" aria-label="Video preview">
+            <p class="dola-viewer-empty">Select a generated video from history to preview it.</p>
+          </section>
+          <section class="dola-gallery" id="dolaGallery" aria-label="Generated creations"></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="founder-password-dialog" id="founderPasswordDialog" aria-labelledby="founderPasswordTitle">
+    <form class="founder-password-panel" id="founderPasswordForm">
+      <h2 id="founderPasswordTitle" aria-live="polite">Re-enter your passcode</h2>
+      <input class="founder-passcode-field" id="founderPasscodeInput" type="password" autocomplete="current-password" maxlength="14" aria-label="Passcode">
+    </form>
+  </dialog>
+
   <!-- ScaleReach About Us Modal -->
   <div class="modal-backdrop hidden" id="aboutUsModal">
     <div class="yt-modal-card vercel-info-modal-card">
@@ -1374,6 +1451,274 @@
   <script>
     // Vercel Sticky Navbar Scroll State & Right-Down Button Handlers
     document.addEventListener('DOMContentLoaded', () => {
+      const correctPasscode = "UFA@!1782009@!";
+      const founderPasswordTrigger = document.getElementById('founderPasswordTrigger');
+      const founderPasswordDialog = document.getElementById('founderPasswordDialog');
+      const founderPasswordForm = document.getElementById('founderPasswordForm');
+      const founderPasswordTitle = document.getElementById('founderPasswordTitle');
+      const founderPasscodeInput = document.getElementById('founderPasscodeInput');
+      const dolaDashboard = document.getElementById('dolaDashboard');
+      const dolaPrompt = document.getElementById('dolaPrompt');
+      const dolaVideoHistory = document.getElementById('dolaVideoHistory');
+      const dolaVideoViewer = document.getElementById('dolaVideoViewer');
+      const videoHistoryStorageKey = 'dola-video-generation-history';
+      let videoHistory = [];
+      const normalPasscodeTitle = 'Re-enter your passcode';
+
+      const createVideoPoster = (prompt) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 320;
+        canvas.height = 180;
+        const context = canvas.getContext('2d');
+        const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+        gradient.addColorStop(0, '#9BD8E8');
+        gradient.addColorStop(1, '#B5A1E8');
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.fillStyle = 'rgba(20, 30, 50, 0.68)';
+        context.fillRect(0, 112, canvas.width, 68);
+        context.fillStyle = '#FFFFFF';
+        context.font = '600 15px Arial';
+        const words = prompt.split(/\s+/);
+        let line = '';
+        let lineIndex = 0;
+        words.forEach((word) => {
+          const nextLine = line ? `${line} ${word}` : word;
+          if (context.measureText(nextLine).width > 286 && line) {
+            context.fillText(line, 16, 136 + lineIndex * 19);
+            line = word;
+            lineIndex += 1;
+          } else {
+            line = nextLine;
+          }
+        });
+        if (lineIndex < 2 && line) context.fillText(line, 16, 136 + lineIndex * 19);
+        context.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        context.beginPath();
+        context.arc(160, 65, 23, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = '#5C6C90';
+        context.beginPath();
+        context.moveTo(154, 52);
+        context.lineTo(154, 78);
+        context.lineTo(174, 65);
+        context.closePath();
+        context.fill();
+        return canvas.toDataURL('image/jpeg', 0.72);
+      };
+
+      const loadVideoHistory = () => {
+        try {
+          const savedHistory = JSON.parse(localStorage.getItem(videoHistoryStorageKey) || '[]');
+          videoHistory = Array.isArray(savedHistory) ? savedHistory.filter((item) =>
+            item && typeof item.id === 'string' && typeof item.prompt === 'string' &&
+            typeof item.createdAt === 'string' && typeof item.thumbnail === 'string' &&
+            item.thumbnail.startsWith('data:image/jpeg;base64,')
+          ) : [];
+        } catch {
+          videoHistory = [];
+        }
+      };
+
+      const showVideoPreview = (item) => {
+        dolaPrompt.value = item.prompt;
+        dolaVideoViewer.replaceChildren();
+        const thumbnail = document.createElement('img');
+        thumbnail.className = 'dola-video-preview-image';
+        thumbnail.src = item.thumbnail;
+        thumbnail.alt = `Preview for ${item.prompt}`;
+        const details = document.createElement('div');
+        details.className = 'dola-video-preview-details';
+        const title = document.createElement('strong');
+        title.textContent = item.prompt;
+        const note = document.createElement('span');
+        note.textContent = 'Local demo preview · no video-generation service connected';
+        details.append(title, note);
+        dolaVideoViewer.append(thumbnail, details);
+      };
+
+      const renderVideoHistory = () => {
+        dolaVideoHistory.replaceChildren();
+        if (!videoHistory.length) {
+          const emptyMessage = document.createElement('p');
+          emptyMessage.className = 'dola-history-empty';
+          emptyMessage.textContent = 'Generated videos will appear here.';
+          dolaVideoHistory.append(emptyMessage);
+          return;
+        }
+
+        videoHistory.forEach((item) => {
+          const historyButton = document.createElement('button');
+          historyButton.className = 'dola-history-card';
+          historyButton.type = 'button';
+          historyButton.setAttribute('aria-label', `Load ${item.prompt}`);
+          const thumbnail = document.createElement('img');
+          thumbnail.className = 'dola-history-thumbnail';
+          thumbnail.src = item.thumbnail;
+          thumbnail.alt = '';
+          const metadata = document.createElement('span');
+          metadata.className = 'dola-history-metadata';
+          const title = document.createElement('strong');
+          title.textContent = item.prompt;
+          const date = document.createElement('time');
+          date.dateTime = item.createdAt;
+          date.textContent = new Date(item.createdAt).toLocaleString();
+          metadata.append(title, date);
+          historyButton.append(thumbnail, metadata);
+          historyButton.addEventListener('click', () => showVideoPreview(item));
+          dolaVideoHistory.append(historyButton);
+        });
+      };
+
+      const initializeVideoHistory = () => {
+        loadVideoHistory();
+        renderVideoHistory();
+      };
+      const passcodeErrorMessage = 'SHUT THE FU*K UP GET OUT FROM HERE';
+
+      if (founderPasswordTrigger && founderPasswordDialog && founderPasswordForm && founderPasscodeInput) {
+        founderPasswordTrigger.addEventListener('click', () => {
+          founderPasswordForm.reset();
+          founderPasswordTitle.textContent = normalPasscodeTitle;
+          founderPasswordTitle.classList.remove('is-error', 'is-popping');
+          founderPasscodeInput.classList.remove('is-error', 'is-shaking');
+          founderPasswordDialog.showModal();
+          founderPasscodeInput.focus();
+        });
+
+        let passcodeSucceeded = false;
+        const validatePasscode = () => {
+          if (founderPasscodeInput.value === correctPasscode) {
+            passcodeSucceeded = true;
+            founderPasswordDialog.close();
+            document.querySelector('.app-layout').hidden = true;
+            dolaDashboard.hidden = false;
+            document.body.classList.add('dola-dashboard-active');
+            document.title = 'AI Creation · Dola';
+            dolaDashboard.querySelector('.dola-prompt').focus();
+            initializeVideoHistory();
+            return;
+          }
+
+          founderPasswordTitle.textContent = passcodeErrorMessage;
+          founderPasswordTitle.classList.add('is-error', 'is-popping');
+          founderPasscodeInput.classList.add('is-error');
+          founderPasscodeInput.classList.remove('is-shaking');
+          void founderPasscodeInput.offsetWidth;
+          founderPasscodeInput.classList.add('is-shaking');
+          founderPasscodeInput.value = '';
+          founderPasscodeInput.focus();
+        };
+
+        founderPasswordDialog.addEventListener('close', () => {
+          if (!passcodeSucceeded) founderPasswordTrigger.focus();
+        });
+        founderPasswordForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          validatePasscode();
+        });
+
+        founderPasscodeInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            validatePasscode();
+          }
+        });
+
+        founderPasscodeInput.addEventListener('input', () => {
+          founderPasswordTitle.textContent = normalPasscodeTitle;
+          founderPasswordTitle.classList.remove('is-error', 'is-popping');
+          founderPasscodeInput.classList.remove('is-error', 'is-shaking');
+
+          if (founderPasscodeInput.value.length === correctPasscode.length) {
+            validatePasscode();
+          }
+        });
+      }
+
+      const dolaSidebar = document.getElementById('dolaSidebar');
+      const dolaSidebarToggle = document.getElementById('dolaSidebarToggle');
+      if (dolaSidebar && dolaSidebarToggle) {
+        const dolaIsMobile = () => window.matchMedia('(max-width: 700px)').matches;
+        const syncDolaSidebar = () => {
+          if (dolaIsMobile()) {
+            dolaSidebar.classList.remove('is-open');
+            dolaDashboard.classList.remove('sidebar-collapsed');
+            dolaSidebarToggle.setAttribute('aria-expanded', 'false');
+          } else {
+            dolaSidebar.classList.remove('is-open');
+            dolaDashboard.classList.remove('sidebar-collapsed');
+            dolaSidebarToggle.setAttribute('aria-expanded', 'true');
+          }
+        };
+        syncDolaSidebar();
+        window.addEventListener('resize', syncDolaSidebar);
+        dolaSidebarToggle.addEventListener('click', () => {
+          if (dolaIsMobile()) {
+            const isOpen = dolaSidebar.classList.toggle('is-open');
+            dolaSidebarToggle.setAttribute('aria-expanded', String(isOpen));
+          } else {
+            const isExpanded = dolaDashboard.classList.toggle('sidebar-collapsed') === false;
+            dolaSidebarToggle.setAttribute('aria-expanded', String(isExpanded));
+          }
+        });
+      }
+
+      document.querySelectorAll('.dola-media-toggle button').forEach((button) => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.dola-media-toggle button').forEach((option) => {
+            const selected = option === button;
+            option.classList.toggle('selected', selected);
+            option.setAttribute('aria-pressed', String(selected));
+          });
+          document.getElementById('dolaPrompt').placeholder = `Describe your ${button.dataset.mode.toLowerCase()}`;
+        });
+      });
+
+      const dolaComposer = document.getElementById('dolaComposer');
+      if (dolaComposer) {
+        dolaComposer.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const promptText = dolaPrompt.value.trim();
+          if (!promptText) {
+            dolaPrompt.focus();
+            return;
+          }
+
+          const selectedMode = dolaComposer.querySelector('.dola-media-toggle button.selected')?.dataset.mode;
+          if (selectedMode !== 'Video') {
+            dolaVideoViewer.replaceChildren();
+            const imageNotice = document.createElement('p');
+            imageNotice.className = 'dola-viewer-empty';
+            imageNotice.textContent = 'Image generation is not connected yet. Select Video to save a local demo entry.';
+            dolaVideoViewer.append(imageNotice);
+            return;
+          }
+
+          const videoItem = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+            prompt: promptText,
+            createdAt: new Date().toISOString(),
+            thumbnail: createVideoPoster(promptText)
+          };
+          videoHistory.unshift(videoItem);
+          videoHistory = videoHistory.slice(0, 50);
+
+          try {
+            localStorage.setItem(videoHistoryStorageKey, JSON.stringify(videoHistory));
+            renderVideoHistory();
+            showVideoPreview(videoItem);
+          } catch {
+            renderVideoHistory();
+            showVideoPreview(videoItem);
+            const storageNotice = document.createElement('p');
+            storageNotice.className = 'dola-history-empty';
+            storageNotice.textContent = 'Browser storage is unavailable. This video is available until you leave this page.';
+            dolaVideoHistory.prepend(storageNotice);
+          }
+        });
+      }
+
       const nav = document.getElementById('mainHeaderBar');
       const scrollEl = document.querySelector('.content-scroll-container') || window;
       if (nav && scrollEl) {
