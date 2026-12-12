@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261125_scannerblue_v26">
+  <link rel="stylesheet" href="styles.css?v=20261213_v27">
 </head>
 <body class="dashboard-body">
 
@@ -89,7 +89,7 @@
               
               <!-- 3D Perspective Tilt Wrapper -->
               <div class="hero-logo-wrapper" id="heroLogoWrapper">
-                <img src="logo.svg" alt="ScaleReach Logo" class="hero-scalereach-raw-logo" draggable="false" style="width: 100%; max-width: 280px;">
+                <img src="logo.svg?v=20261213_cleanlogo" alt="ScaleReach Logo" class="hero-scalereach-raw-logo" draggable="false" style="width: 100%; max-width: 320px;">
                 <!-- Cursor-following Specular Glare / Light Reflection -->
                 <div class="hero-logo-light-reflection" id="heroLogoReflection"></div>
               </div>
@@ -192,7 +192,7 @@
 
             <!-- Hidden compatibility container for DOM IDs required by app.js (Zero visual clutter) -->
             <div style="display:none !important;" aria-hidden="true">
-              <input type="text" id="mainVideoUrlInput" value="https://www.youtube.com/watch?v=pAnGwRiQ4-4">
+              <input type="text" id="mainVideoUrlInput" value="">
               <button id="homeGetClipsBtn">Get clips in 1 click</button>
               <input type="file" id="homeFileInput" accept="video/mp4,video/webm,video/quicktime">
               <button id="homeUploadFileBtn">Upload local video</button>
@@ -260,15 +260,15 @@
                 <!-- Video Thumbnail Card with Title & Duration -->
                 <div class="video-preview-tile" id="videoPreviewTile">
                   <div class="thumb-media-box">
-                    <img id="videoThumbImg" src="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" alt="Video Thumbnail">
-                    <div class="thumb-badge-duration" id="videoDurationBadge">23:04</div>
+                    <img id="videoThumbImg" alt="Video Thumbnail">
+                    <div class="thumb-badge-duration" id="videoDurationBadge">--:--</div>
                     <div class="thumb-play-overlay">▶</div>
                   </div>
 
                   <div class="thumb-meta-footer">
                     <div class="thumb-titles">
-                      <h4 id="videoMetaTitle">$1 vs $1,000,000,000 Futuristic Tech!</h4>
-                      <p id="videoMetaAuthor">MrBeast &bull; 23:04</p>
+                      <h4 id="videoMetaTitle">Paste a YouTube URL above to load your video</h4>
+                      <p id="videoMetaAuthor">Waiting for URL...</p>
                     </div>
                     <button class="thumb-remove-btn" id="removeVideoBtn" title="Change video">&times;</button>
                   </div>
@@ -524,12 +524,12 @@
                 <div class="card-header">
                   <div class="card-title">
                     <span class="dot-purple"></span>
-                    <h3 id="studioVideoTitle">$1 vs $1,000,000,000 Futuristic Tech!</h3>
+                    <h3 id="studioVideoTitle">Your Video</h3>
                   </div>
                   <div class="video-meta-tags-row">
-                    <span class="file-name-pill" id="studioChannelPill">MrBeast • 23:04</span>
+                    <span class="file-name-pill" id="studioChannelPill">Waiting for URL...</span>
                     <span class="source-url-pill" id="studioSourceUrlPill">
-                      <span class="link-icon">🔗</span> <span id="studioSourceUrlText">https://www.youtube.com/watch?v=pAnGwRiQ4-4</span>
+                      <span class="link-icon">🔗</span> <span id="studioSourceUrlText">Paste a YouTube URL to load your video</span>
                     </span>
                     <button type="button" class="change-video-pill-btn" id="changeVideoBtn" title="Switch to another video or paste new link">🔄 Change Video</button>
                     <div class="quality-badge-pill" id="qualityBadgePill" title="Playing at highest available quality">
@@ -665,8 +665,8 @@
                   <!-- Reel 1 (Default Active) -->
                   <div class="suggest-reel-card active" data-clip="1" data-index="0">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -698,8 +698,8 @@
                   <!-- Reel 2 -->
                   <div class="suggest-reel-card" data-clip="2" data-index="1">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -731,8 +731,8 @@
                   <!-- Reel 3 -->
                   <div class="suggest-reel-card" data-clip="3" data-index="2">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -764,8 +764,8 @@
                   <!-- Reel 4 -->
                   <div class="suggest-reel-card" data-clip="4" data-index="3">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -797,8 +797,8 @@
                   <!-- Reel 5 -->
                   <div class="suggest-reel-card" data-clip="5" data-index="4">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -830,8 +830,8 @@
                   <!-- Reel 6 -->
                   <div class="suggest-reel-card" data-clip="6" data-index="5">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -863,8 +863,8 @@
                   <!-- Reel 7 -->
                   <div class="suggest-reel-card" data-clip="7" data-index="6">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -896,8 +896,8 @@
                   <!-- Reel 8 -->
                   <div class="suggest-reel-card" data-clip="8" data-index="7">
                     <div class="reel-video-container">
-                      <div class="reel-card-backdrop" style="background-image: url('https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg');"></div>
-                      <video class="reel-card-video" src="" poster="https://i.ytimg.com/vi/pAnGwRiQ4-4/hqdefault.jpg" playsinline muted preload="metadata" loop></video>
+                      <div class="reel-card-backdrop" style="background-image: url('');"></div>
+                      <video class="reel-card-video" src="" poster="" playsinline muted preload="metadata" loop></video>
                       <div class="reel-card-yt-wrapper" style="display:none;"></div>
                       <div class="reel-card-gradient"></div>
                       <div class="reel-card-topbar">
@@ -1233,11 +1233,6 @@
         <button class="dola-nav-item" type="button"><span aria-hidden="true">◇</span>Skills · Connectors</button>
       </nav>
 
-      <div class="dola-side-section">
-        <p class="dola-section-label">Pinned</p>
-        <button class="dola-history-item" type="button"><span aria-hidden="true">▢</span>Main chat</button>
-      </div>
-
       <div class="dola-side-section dola-recents">
         <p class="dola-section-label">Recents</p>
         <div class="dola-history-list dola-video-history" id="dolaVideoHistory" aria-live="polite">
@@ -1521,68 +1516,36 @@
       let chatEntries = [];
       const normalPasscodeTitle = 'Re-enter your passcode';
 
-      const createVideoPoster = (prompt) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 320;
-        canvas.height = 180;
-        const context = canvas.getContext('2d');
-        const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
-        gradient.addColorStop(0, '#9BD8E8');
-        gradient.addColorStop(1, '#B5A1E8');
-        context.fillStyle = gradient;
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.fillStyle = 'rgba(20, 30, 50, 0.68)';
-        context.fillRect(0, 112, canvas.width, 68);
-        context.fillStyle = '#FFFFFF';
-        context.font = '600 15px Arial';
-        const words = prompt.split(/\s+/);
-        let line = '';
-        let lineIndex = 0;
-        words.forEach((word) => {
-          const nextLine = line ? `${line} ${word}` : word;
-          if (context.measureText(nextLine).width > 286 && line) {
-            context.fillText(line, 16, 136 + lineIndex * 19);
-            line = word;
-            lineIndex += 1;
-          } else {
-            line = nextLine;
-          }
-        });
-        if (lineIndex < 2 && line) context.fillText(line, 16, 136 + lineIndex * 19);
-        context.fillStyle = 'rgba(255, 255, 255, 0.9)';
-        context.beginPath();
-        context.arc(160, 65, 23, 0, Math.PI * 2);
-        context.fill();
-        context.fillStyle = '#5C6C90';
-        context.beginPath();
-        context.moveTo(154, 52);
-        context.lineTo(154, 78);
-        context.lineTo(174, 65);
-        context.closePath();
-        context.fill();
-        return canvas.toDataURL('image/jpeg', 0.72);
-      };
-
       const STOP_WORDS = new Set([
         'a', 'an', 'the', 'of', 'in', 'on', 'with', 'and', 'to', 'for', 'at',
         'video', 'make', 'create', 'generate', 'please', 'some', 'my', 'is',
         'are', 'be', 'show', 'me', 'clip', 'footage', 'shot'
       ]);
 
-      // Short 2-3 word sidebar title from the prompt's main subject words.
+      // Sidebar title: first 2-3 words of the prompt's subject. Tokens with
+      // digits or symbols (e.g. "9:16", "10-second") are skipped so titles
+      // read like "Balcony Landscape" instead of "9:16 Vertical".
       const deriveChatTitle = (prompt) => {
-        const words = prompt.split(/\s+/).filter((word) => word.length > 1);
-        const meaningful = words.filter((word) => !STOP_WORDS.has(word.toLowerCase()));
+        const words = prompt.split(/\s+/);
+        const meaningful = words.filter((word) => {
+          const cleaned = word.replace(/[^A-Za-z]/g, '');
+          return cleaned.length > 1 && !STOP_WORDS.has(cleaned.toLowerCase());
+        });
         const chosen = (meaningful.length ? meaningful : words).slice(0, 3);
-        return chosen.join(' ').slice(0, 40) || 'New video';
+        const title = chosen
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+          .join(' ')
+          .slice(0, 40);
+        return title || 'New video';
       };
 
       const loadChatEntries = () => {
         try {
           const saved = JSON.parse(localStorage.getItem(chatStorageKey) || '[]');
           chatEntries = Array.isArray(saved) ? saved.filter((item) =>
-            item && typeof item.id === 'string' && typeof item.prompt === 'string' &&
-            typeof item.title === 'string' && typeof item.createdAt === 'string'
+            item && (typeof item.id === 'number' || typeof item.id === 'string') &&
+            typeof item.title === 'string' && typeof item.userPrompt === 'string' &&
+            typeof item.aiResponse === 'string'
           ) : [];
         } catch {
           chatEntries = [];
@@ -1598,6 +1561,30 @@
           storageNotice.textContent = 'Browser storage is unavailable. This chat is available until you leave this page.';
           dolaChatHistory.prepend(storageNotice);
         }
+      };
+
+      // Immediate save: called the moment the user submits a prompt, before
+      // any network request, so the chat exists even if generation fails.
+      const createChatEntry = (promptText, aiResponseText) => {
+        const entry = {
+          id: Date.now(),
+          title: deriveChatTitle(promptText),
+          userPrompt: promptText,
+          aiResponse: aiResponseText,
+          createdAt: new Date().toISOString(),
+          videoUrl: undefined
+        };
+        chatEntries.push(entry);
+        chatEntries = chatEntries.slice(-50);
+        persistChatEntries();
+        renderChatHistory();
+        return entry;
+      };
+
+      const updateChatEntry = (entry, changes) => {
+        Object.assign(entry, changes);
+        persistChatEntries();
+        renderChatHistory();
       };
 
       const scrollChatToBottom = () => {
@@ -1680,11 +1667,8 @@
           const historyButton = document.createElement('button');
           historyButton.className = 'dola-history-card';
           historyButton.type = 'button';
+          historyButton.title = item.userPrompt;
           historyButton.setAttribute('aria-label', `Open chat ${item.title}`);
-          const thumbnail = document.createElement('img');
-          thumbnail.className = 'dola-history-thumbnail';
-          thumbnail.src = item.thumbnail;
-          thumbnail.alt = '';
           const metadata = document.createElement('span');
           metadata.className = 'dola-history-metadata';
           const title = document.createElement('strong');
@@ -1693,10 +1677,9 @@
           date.dateTime = item.createdAt;
           date.textContent = new Date(item.createdAt).toLocaleString();
           metadata.append(title, date);
-          historyButton.append(thumbnail, metadata);
+          historyButton.append(metadata);
           historyButton.addEventListener('click', () => {
             renderChatThread([item]);
-            scrollChatToBottom();
           });
           dolaChatHistory.append(historyButton);
         });
@@ -1713,26 +1696,13 @@
         }
 
         entries.forEach((item) => {
-          appendUserMessage(item.prompt);
-          appendAiMessage(item.readyText || 'Your video is ready.');
+          appendUserMessage(item.userPrompt);
+          appendAiMessage(item.aiResponse);
           if (item.videoUrl) {
+            appendAiMessage(READY_MESSAGE);
             const row = document.createElement('div');
             row.className = 'dola-chat-row is-ai';
-            row.append(buildVideoBlock(item.videoUrl, item.prompt));
-            dolaChatThread.append(row);
-          } else if (item.thumbnail) {
-            const row = document.createElement('div');
-            row.className = 'dola-chat-row is-ai';
-            const bubble = document.createElement('div');
-            bubble.className = 'dola-chat-bubble ai';
-            const poster = document.createElement('img');
-            poster.className = 'dola-video-preview-image';
-            poster.src = item.thumbnail;
-            poster.alt = `Preview for ${item.prompt}`;
-            const note = document.createElement('span');
-            note.textContent = 'Local demo preview · no video-generation service connected';
-            bubble.append(poster, note);
-            row.append(bubble);
+            row.append(buildVideoBlock(item.videoUrl, item.userPrompt));
             dolaChatThread.append(row);
           }
         });
@@ -1980,6 +1950,18 @@
       });
 
       if (dolaComposer) {
+        // Enter submits the prompt; Shift+Enter inserts a newline.
+        dolaPrompt.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            if (typeof dolaComposer.requestSubmit === 'function') {
+              dolaComposer.requestSubmit();
+            } else {
+              dolaComposer.dispatchEvent(new Event('submit', { cancelable: true }));
+            }
+          }
+        });
+
         dolaComposer.addEventListener('submit', async (event) => {
           event.preventDefault();
           const promptText = dolaPrompt.value.trim();
@@ -1991,7 +1973,8 @@
           const selectedMode = dolaComposer.querySelector('.dola-media-toggle button.selected')?.dataset.mode;
           if (selectedMode !== 'Video') {
             appendUserMessage(promptText);
-            appendAiMessage('Image generation is not connected yet. Select Video to generate.');
+            appendAiMessage(IMAGE_NOT_CONNECTED_MESSAGE);
+            createChatEntry(promptText, IMAGE_NOT_CONNECTED_MESSAGE);
             return;
           }
 
@@ -2004,6 +1987,7 @@
       const HIGH_VOLUME_ERROR = 'Our AI is currently processing high volumes. Please try again in a moment.';
       const QUEUED_MESSAGE = 'The video will be generated using the Seedance 2.5 model. It will use 2 points and be ready in 5 minutes. I\'ll let you know when it\'s done.';
       const READY_MESSAGE = 'Your video is ready.';
+      const IMAGE_NOT_CONNECTED_MESSAGE = 'Image generation is not connected yet. Select Video to generate.';
       const POLL_INTERVAL_MS = 5000;
       const MAX_POLL_ATTEMPTS = 150; // ~12.5 minutes
 
@@ -2022,49 +2006,6 @@
           button.setAttribute('aria-label', button.dataset.originalLabel || 'Create from prompt');
           button.removeAttribute('title');
         }
-      };
-
-      const saveChatEntry = (promptText, thumbnail, videoUrl) => {
-        const entry = {
-          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
-          title: deriveChatTitle(promptText),
-          prompt: promptText,
-          createdAt: new Date().toISOString(),
-          thumbnail,
-          videoUrl: videoUrl || undefined
-        };
-        chatEntries.push(entry);
-        chatEntries = chatEntries.slice(-50);
-        persistChatEntries();
-        renderChatHistory();
-        return entry;
-      };
-
-      const finishChatGeneration = (promptText, videoUrl) => {
-        const thumbnail = createVideoPoster(promptText);
-        const entry = saveChatEntry(promptText, thumbnail, videoUrl);
-
-        if (videoUrl) {
-          const row = document.createElement('div');
-          row.className = 'dola-chat-row is-ai';
-          row.append(buildVideoBlock(videoUrl, promptText));
-          dolaChatThread.append(row);
-        } else {
-          appendAiMessage('Local demo preview · no video-generation service connected.');
-          const row = document.createElement('div');
-          row.className = 'dola-chat-row is-ai';
-          const bubble = document.createElement('div');
-          bubble.className = 'dola-chat-bubble ai';
-          const poster = document.createElement('img');
-          poster.className = 'dola-video-preview-image';
-          poster.src = thumbnail;
-          poster.alt = `Preview for ${promptText}`;
-          bubble.append(poster);
-          row.append(bubble);
-          dolaChatThread.append(row);
-        }
-        scrollChatToBottom();
-        return entry;
       };
 
       const pollVideoStatus = async (taskId) => {
@@ -2087,6 +2028,11 @@
 
       const startChatGeneration = async (promptText) => {
         setSendButtonBusy(true);
+
+        // Immediate save: the chat session exists in localStorage before the
+        // API call, and is updated in place when the video succeeds or fails.
+        const entry = createChatEntry(promptText, QUEUED_MESSAGE);
+
         appendUserMessage(promptText);
         appendAiMessage(QUEUED_MESSAGE);
         const spinnerRow = appendSpinnerMessage();
@@ -2096,6 +2042,7 @@
 
         const failWithError = (message) => {
           spinnerRow.remove();
+          updateChatEntry(entry, { aiResponse: message });
           const row = document.createElement('div');
           row.className = 'dola-chat-row is-ai';
           const bubble = document.createElement('div');
@@ -2128,8 +2075,13 @@
 
           if (data.status === 'completed' && data.videoUrl) {
             spinnerRow.remove();
+            updateChatEntry(entry, { videoUrl: data.videoUrl });
             appendAiMessage(READY_MESSAGE);
-            finishChatGeneration(promptText, data.videoUrl);
+            const row = document.createElement('div');
+            row.className = 'dola-chat-row is-ai';
+            row.append(buildVideoBlock(data.videoUrl, promptText));
+            dolaChatThread.append(row);
+            scrollChatToBottom();
             return;
           }
 
@@ -2137,8 +2089,13 @@
             const videoUrl = await pollVideoStatus(data.taskId);
             spinnerRow.remove();
             if (videoUrl) {
+              updateChatEntry(entry, { videoUrl });
               appendAiMessage(READY_MESSAGE);
-              finishChatGeneration(promptText, videoUrl);
+              const row = document.createElement('div');
+              row.className = 'dola-chat-row is-ai';
+              row.append(buildVideoBlock(videoUrl, promptText));
+              dolaChatThread.append(row);
+              scrollChatToBottom();
             } else {
               failWithError('The render is taking longer than expected. Please try again in a moment.');
             }

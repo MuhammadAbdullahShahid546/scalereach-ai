@@ -294,8 +294,6 @@ class ScaleReachFullApp {
             viralityScore: '99% Viral',
             start: 0,
             end: 25,
-            poster: 'thumb_reel_1.jpg',
-            videoSrc: 'clips/reel_1.mp4',
             isYtMostReplayed: true,
             ytViews: '65M+ Views',
             ytBadge: '🔥 YouTube Viral #1 Peak',
@@ -337,8 +335,6 @@ class ScaleReachFullApp {
             viralityScore: '98% Viral',
             start: 50,
             end: 75,
-            poster: 'thumb_reel_2.jpg',
-            videoSrc: 'clips/reel_2.mp4',
             isYtMostReplayed: false,
             ytViews: '42M+ Views',
             ytBadge: '📈 42M+ Shorts Views',
@@ -379,8 +375,6 @@ class ScaleReachFullApp {
             viralityScore: '97% Viral',
             start: 75,
             end: 100,
-            poster: 'thumb_reel_3.jpg',
-            videoSrc: 'clips/reel_3.mp4',
             isYtMostReplayed: true,
             ytViews: '58M+ Views',
             ytBadge: '🔥 YouTube Viral Peak',
@@ -417,8 +411,6 @@ class ScaleReachFullApp {
             viralityScore: '99% Viral',
             start: 130,
             end: 155,
-            poster: 'thumb_reel_4.jpg',
-            videoSrc: 'clips/reel_4.mp4',
             isYtMostReplayed: false,
             ytViews: '37M+ Views',
             ytBadge: '📈 High Engagement Peak',
@@ -454,8 +446,6 @@ class ScaleReachFullApp {
             viralityScore: '96% Viral',
             start: 220,
             end: 245,
-            poster: 'thumb_reel_5.jpg',
-            videoSrc: 'clips/reel_5.mp4',
             isYtMostReplayed: false,
             ytViews: '31M+ Views',
             ytBadge: '😂 Viral Comedy & Curiosity',
@@ -492,8 +482,6 @@ class ScaleReachFullApp {
             viralityScore: '98% Viral',
             start: 315,
             end: 340,
-            poster: 'thumb_reel_6.jpg',
-            videoSrc: 'clips/reel_6.mp4',
             isYtMostReplayed: true,
             ytViews: '61M+ Views',
             ytBadge: '🔥 YouTube Viral #2 Peak',
@@ -529,8 +517,6 @@ class ScaleReachFullApp {
             viralityScore: '94% Viral',
             start: 390,
             end: 415,
-            poster: 'thumb_reel_7.jpg',
-            videoSrc: 'clips/reel_7.mp4',
             isYtMostReplayed: false,
             ytViews: '29M+ Views',
             ytBadge: '📈 Space Frontier Peak',
@@ -566,8 +552,6 @@ class ScaleReachFullApp {
             viralityScore: '100% Viral',
             start: 505,
             end: 530,
-            poster: 'thumb_reel_8.jpg',
-            videoSrc: 'clips/reel_8.mp4',
             isYtMostReplayed: true,
             ytViews: '82M+ Views',
             ytBadge: '🔥 YouTube #1 MOST REPLAYED',
@@ -2030,49 +2014,27 @@ class ScaleReachFullApp {
       this.sampleMenuPopover.classList.add('hidden');
     });
 
-    const demoVideoFiles = {
-      'https://www.youtube.com/watch?v=travel_vlogger': 'podcast.mp4',
-      'https://www.youtube.com/watch?v=ishowspeed_wwe': 'podcast.mp4',
-      'https://www.youtube.com/watch?v=mkbhd_folding': 'podcast.mp4',
-      'https://www.youtube.com/watch?v=khan_sir_podcast': 'podcast.mp4',
-      'https://www.youtube.com/watch?v=french_chef': 'podcast.mp4'
-    };
-
-    // Selecting a sample from the dropdown
+    // Selecting a sample from the dropdown (fully dynamic - fetches only that URL's video)
     this.sampleOptions.forEach(opt => {
       opt.addEventListener('click', () => {
         const url = opt.getAttribute('data-url');
         const title = opt.getAttribute('data-title');
-        const author = opt.getAttribute('data-author');
-        const img = opt.getAttribute('data-img');
-        const file = demoVideoFiles[url] || 'podcast.mp4';
 
-        this.sourceVideo.src = file;
-        this.sourceVideo.load();
-        this.sourceVideo.play().catch(console.warn);
-
-        this.applyVideoMeta(url, title, author, img);
+        this.loadVideoAndAutoExtractClips(url);
         this.showConfigureView();
         this.showToast(`Selected Sample: ${title}`);
       });
     });
 
-    // Clicking any of the 5 Demo Video Cards (IShowSpeed, Bus Vlogger, MKBHD, Khan Sir, Chef)
+    // Clicking any of the 5 Demo Video Cards (fully dynamic - fetches only that URL's video)
     this.demoVideoCards.forEach(card => {
       card.addEventListener('click', () => {
         const url = card.getAttribute('data-url');
         const title = card.getAttribute('data-title');
-        const author = card.getAttribute('data-author');
-        const img = card.getAttribute('data-img');
-        const file = demoVideoFiles[url] || 'podcast.mp4';
 
-        this.sourceVideo.src = file;
-        this.sourceVideo.load();
-        this.sourceVideo.play().catch(console.warn);
-
-        this.applyVideoMeta(url, title, author, img);
+        this.loadVideoAndAutoExtractClips(url);
         this.showConfigureView();
-        this.showToast(`Loading Real HD Video: ${title} ✨`);
+        this.showToast(`Loading Video: ${title} ✨`);
       });
     });
 
@@ -2615,7 +2577,7 @@ class ScaleReachFullApp {
       } else if (url && url.startsWith('http')) {
         sourceUrlText.textContent = url;
       } else {
-        sourceUrlText.textContent = `Local Video: ${url || 'podcast.mp4'}`;
+        sourceUrlText.textContent = `Local Video: ${url || 'Untitled'}`;
       }
     }
     const studioQuickInput = document.getElementById('studioQuickUrlInput');
@@ -3063,7 +3025,7 @@ class ScaleReachFullApp {
       this.aiStatusPill.textContent = `${this.clipsMoments.length} Viral Reels (2x4 Grid)`;
     }
 
-    const videoSrc = (this.sourceVideo && (this.sourceVideo.currentSrc || this.sourceVideo.src)) ? (this.sourceVideo.currentSrc || this.sourceVideo.src) : 'podcast.mp4';
+    const videoSrc = (this.sourceVideo && (this.sourceVideo.currentSrc || this.sourceVideo.src)) ? (this.sourceVideo.currentSrc || this.sourceVideo.src) : '';
 
     this.clipsMoments.forEach((moment, idx) => {
       const isActive = (idx === this.activeClipIndex);
@@ -3081,14 +3043,13 @@ class ScaleReachFullApp {
       const hookCaption = rawCaption.toUpperCase();
       const hookText = moment.hookText || moment.hookDesc || 'High energy retention hook';
       const ytPoster = (this.activeSourceType === 'youtube' && this.currentYouTubeId) ? `https://i.ytimg.com/vi/${this.currentYouTubeId}/hqdefault.jpg` : null;
-      const defaultPoster = ytPoster || `thumb_reel_${(idx % 8) + 1}.jpg`;
-      const posterImg = (this.activeSourceType === 'youtube' && this.currentYouTubeId) ? ytPoster : (moment.poster || defaultPoster);
-      const cardClipVid = (this.activeSourceType === 'youtube') ? '' : (moment.videoSrc || `clips/reel_${idx + 1}.mp4`);
+      const posterImg = ytPoster || (moment.poster || '');
+      const cardClipVid = (this.activeSourceType === 'youtube') ? '' : (moment.videoSrc || videoSrc);
 
       card.innerHTML = `
         <div class="reel-video-container">
           <div class="reel-card-backdrop" style="background-image: url('${posterImg}');"></div>
-          <video class="reel-card-video" src="${cardClipVid}" poster="${posterImg}" playsinline muted preload="metadata" loop></video>
+          <video class="reel-card-video" ${cardClipVid ? `src="${cardClipVid}"` : ''} poster="${posterImg}" playsinline muted preload="metadata" loop></video>
           <div class="reel-card-yt-wrapper" style="display:none;"></div>
           <div class="reel-card-gradient"></div>
 
@@ -3149,25 +3110,18 @@ class ScaleReachFullApp {
       // Setup native video playback element inside card
       const cardVideo = card.querySelector('.reel-card-video');
       if (cardVideo) {
-        cardVideo.src = cardClipVid;
+        if (cardClipVid) {
+          cardVideo.src = cardClipVid;
+        }
         cardVideo.poster = posterImg;
         cardVideo.muted = true;
         cardVideo.defaultMuted = true;
         cardVideo.playsInline = true;
         cardVideo.preload = 'metadata';
 
-        cardVideo.addEventListener('error', () => {
-          if (!cardVideo.src.endsWith('podcast.mp4')) {
-            cardVideo.src = 'podcast.mp4';
-            cardVideo.load();
-          }
-        });
-
         const seekStart = () => {
           try {
-            if (cardClipVid.includes('clips/reel_')) {
-              cardVideo.currentTime = 0;
-            } else if (moment.start > 0) {
+            if (moment.start > 0) {
               cardVideo.currentTime = moment.start;
             }
           } catch (e) {}
@@ -3182,9 +3136,8 @@ class ScaleReachFullApp {
         // Loop clip within boundaries when playing
         cardVideo.addEventListener('timeupdate', () => {
           if (!cardVideo.paused) {
-            const maxEnd = cardClipVid.includes('clips/reel_') ? (cardVideo.duration || 16) : moment.end;
-            if (cardVideo.currentTime >= maxEnd) {
-              cardVideo.currentTime = cardClipVid.includes('clips/reel_') ? 0 : moment.start;
+            if (cardVideo.currentTime >= moment.end) {
+              cardVideo.currentTime = moment.start;
             }
           }
         });
@@ -3526,8 +3479,8 @@ class ScaleReachFullApp {
             ytWrapper.innerHTML = '';
           }
           if (v) {
-            const clipVid = moment.videoSrc || `clips/reel_${idx + 1}.mp4`;
-            if (!v.src || !v.src.includes(clipVid)) {
+            const clipVid = moment.videoSrc || v.src || '';
+            if (clipVid && (!v.src || !v.src.includes(clipVid))) {
               v.src = clipVid;
             }
             v.style.display = 'block';
@@ -3535,9 +3488,7 @@ class ScaleReachFullApp {
             v.defaultMuted = true;
 
             const startPlayback = () => {
-              if (clipVid.includes('clips/reel_')) {
-                v.currentTime = 0;
-              } else if (v.currentTime < moment.start || v.currentTime >= moment.end) {
+              if (v.currentTime < moment.start || v.currentTime >= moment.end) {
                 v.currentTime = moment.start;
               }
               v.play().catch(console.warn);
@@ -3552,8 +3503,8 @@ class ScaleReachFullApp {
           }
 
           // Also keep studio sourceVideo synced with this reel clip
-          const activeClipVid = moment.videoSrc || `clips/reel_${idx + 1}.mp4`;
-          if (this.sourceVideo && (!this.sourceVideo.src || !this.sourceVideo.src.includes(activeClipVid))) {
+          const activeClipVid = moment.videoSrc || (this.sourceVideo && (this.sourceVideo.currentSrc || this.sourceVideo.src)) || '';
+          if (activeClipVid && this.sourceVideo && (!this.sourceVideo.src || !this.sourceVideo.src.includes(activeClipVid))) {
             this.sourceVideo.src = activeClipVid;
             this.sourceVideo.load();
           }
@@ -4119,10 +4070,7 @@ class ScaleReachFullApp {
     const switchToRealVideoBtn = document.getElementById('switchToRealVideoBtn');
     if (switchToRealVideoBtn) {
       switchToRealVideoBtn.addEventListener('click', () => {
-        const titleLower = (this.currentVideoTitle || '').toLowerCase();
-        const file = 'podcast.mp4';
-        this.switchToNativeVideo(file, this.currentVideoTitle, this.currentVideoAuthor, '');
-        this.showToast('Playing in Real HD Native Mode! 🎬');
+        this.localFileInput.click();
       });
     }
 
@@ -5271,15 +5219,13 @@ class ScaleReachFullApp {
      8. 9:16 Canvas Render Engine with Real HD Video Source
   ---------------------------------------------------- */
   setupDemoVideoSource() {
-    // Determine appropriate high-definition MP4 video (Sports Challenge vs Podcast)
-    // Default high-definition source video
-    this.sourceVideo.src = 'podcast.mp4';
+    // No hardcoded local test video: source stays empty until the user pastes a URL or picks a file
     this.sourceVideo.playsInline = true;
     this.sourceVideo.muted = true; // Start muted to guarantee browser autoplay
     this.sourceVideo.loop = false; // Looping handled via timeupdate for precise trimmer boundaries
 
     this.sourceVideo.addEventListener('loadedmetadata', () => {
-      if (this.activeSourceType !== 'youtube' && this.currentVideoUrl && this.currentVideoUrl.endsWith('podcast.mp4')) {
+      if (this.activeSourceType !== 'youtube') {
         if (isFinite(this.sourceVideo.duration) && this.sourceVideo.duration > 0) {
           this.videoDuration = this.sourceVideo.duration;
           this.recalculateMomentsForDuration();
@@ -5289,16 +5235,7 @@ class ScaleReachFullApp {
     });
 
     this.sourceVideo.addEventListener('error', (e) => {
-      console.warn('Primary video error, ensuring podcast.mp4 fallback:', e);
-      if (!this.sourceVideo.src.endsWith('podcast.mp4')) {
-        this.sourceVideo.src = 'podcast.mp4';
-        this.sourceVideo.load();
-      }
-    });
-
-    this.sourceVideo.load();
-    this.sourceVideo.play().catch(e => {
-      console.log('Autoplay muted handled:', e);
+      console.warn('Video source error:', e);
     });
   }
 
@@ -6171,7 +6108,12 @@ class ScaleReachFullApp {
       }, 300);
     } else {
       // Direct clip download fallback
-      const directClipUrl = this.activeDownloadedClipUrl || (moment && moment.videoSrc) || `clips/reel_${idx + 1}.mp4`;
+      const directClipUrl = this.activeDownloadedClipUrl || (moment && moment.videoSrc) || (this.sourceVideo && (this.sourceVideo.currentSrc || this.sourceVideo.src)) || '';
+      if (!directClipUrl) {
+        cleanupState();
+        this.showToast('Clip source not ready - use the Free Export button instead.');
+        return;
+      }
       const a = document.createElement('a');
       a.href = directClipUrl;
       a.download = cleanFileName;

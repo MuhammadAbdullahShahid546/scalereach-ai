@@ -6064,13 +6064,6 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
   border-width: 2.5px;
 }
 
-.dola-chat-bubble .dola-video-preview-image {
-  display: block;
-  width: min(100%, 420px);
-  margin-top: 8px;
-  border-radius: 10px;
-}
-
 .dola-chat-bubble > span:not(.dola-render-spinner) {
   display: block;
   margin-top: 8px;
@@ -6136,8 +6129,8 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
 .dola-prompt {
   display: block;
   width: 100%;
-  min-height: 46px;
-  max-height: 140px;
+  min-height: 100px;
+  max-height: 320px;
   padding: 0 1px;
   resize: vertical;
   color: #202020;
@@ -6421,10 +6414,9 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
 .dola-history-card {
   display: flex;
   align-items: center;
-  gap: 9px;
   width: 100%;
   min-width: 0;
-  padding: 6px;
+  padding: 6px 10px;
   color: #202024;
   background: transparent;
   border: 0;
@@ -6443,15 +6435,6 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
   outline-offset: 1px;
 }
 
-.dola-history-thumbnail {
-  flex: 0 0 62px;
-  width: 62px;
-  height: 40px;
-  object-fit: cover;
-  background: #E6E9EF;
-  border-radius: 5px;
-}
-
 .dola-history-metadata {
   display: flex;
   flex-direction: column;
@@ -6461,7 +6444,7 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
 
 .dola-history-metadata strong {
   overflow: hidden;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
   text-overflow: ellipsis;
@@ -6472,14 +6455,6 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
   color: #8D8D93;
   font-size: 10px;
   line-height: 1.2;
-}
-
-.dola-video-preview-image {
-  display: block;
-  width: min(100%, 640px);
-  max-height: min(46vh, 420px);
-  object-fit: contain;
-  background: #17191E;
 }
 
 .dola-video-player {
@@ -6566,17 +6541,6 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
 }
 
 .dola-dashboard.sidebar-collapsed .dola-history-card {
-  justify-content: center;
-  padding: 4px;
-}
-
-.dola-dashboard.sidebar-collapsed .dola-history-thumbnail {
-  flex-basis: 42px;
-  width: 42px;
-  height: 32px;
-}
-
-.dola-dashboard.sidebar-collapsed .dola-history-metadata {
   display: none;
 }
 
