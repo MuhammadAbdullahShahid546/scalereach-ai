@@ -2391,7 +2391,8 @@ class ScaleReachFullApp {
     if (saved && saved.startsWith('http')) {
       return saved.replace(/\/+$/, '');
     }
-    return window.SCALEREACH_BACKEND_URL || 'https://scalereach-ai-backend.onrender.com';
+    // Default to same-origin Vercel Serverless API (/api/process-video)
+    return window.SCALEREACH_BACKEND_URL || '';
   }
 
   promptBackendUrlConfig() {
@@ -2486,7 +2487,12 @@ class ScaleReachFullApp {
             }
 
             if (this.sourceVideo) {
-              this.sourceVideo.crossOrigin = 'anonymous';
+              const isSameOrigin = resolvedClipUrl.startsWith(window.location.origin) || resolvedClipUrl.startsWith('/');
+              if (isSameOrigin) {
+                this.sourceVideo.crossOrigin = 'anonymous';
+              } else {
+                this.sourceVideo.removeAttribute('crossorigin');
+              }
             }
             this.clipsMoments = newMoments;
             this.switchToNativeVideo(resolvedClipUrl, newTitle, 'HD MP4 • Backend Downloaded', '');
