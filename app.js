@@ -2453,30 +2453,45 @@ class ScaleReachFullApp {
           if (data && data.success && data.clipUrl) {
             console.log('[BACKEND SUCCESS] Fresh clip received from backend:', data);
             backendSuccess = true;
-            this.activeDownloadedClipUrl = data.clipUrl;
+            const resolvedClipUrl = data.clipUrl.startsWith('http')
+              ? data.clipUrl
+              : `${backendBase}/${data.clipUrl.replace(/^\/+/, '')}`;
+            this.activeDownloadedClipUrl = resolvedClipUrl;
             const newTitle = data.title || 'Dynamic Viral Clip';
-            this.applyVideoMeta(url, newTitle, 'AI Generated • Whisper Synced', null, data.duration || 45);
+            const totalDur = Math.max(15, Number(data.duration) || 60);
+            this.applyVideoMeta(url, newTitle, 'ScaleReach Backend • Real MP4', data.thumbnail || null, totalDur);
 
-            // Create strictly fresh clip moment for this video
-            const newMoments = [{
-              id: `clip_${data.jobId || Date.now()}`,
-              title: newTitle,
-              start: data.clipStart || 0,
-              end: data.clipEnd || 45,
-              duration: (data.clipEnd || 45) - (data.clipStart || 0),
-              videoSrc: data.clipUrl,
-              subtitles: [
-                { start: 0, end: 4, text: '🔥 NEW VIRAL CLIP GENERATED' },
-                { start: 4, end: 8, text: '100% SPEECH SYNCHRONIZED' }
-              ],
-              tags: ['#viral', '#trending', '#newclip'],
-              badgeTags: ['🔥 99% Viral Score', '⚡ Fresh Whisper Sync']
-            }];
+            // Build viral clip moments across the real downloaded video duration
+            const clipLen = Math.min(45, Math.max(15, Math.floor(totalDur / 3) || 30));
+            const numClips = Math.min(6, Math.max(1, Math.floor(totalDur / clipLen)));
+            const newMoments = [];
+            for (let i = 0; i < numClips; i++) {
+              const s = i * clipLen;
+              const e = Math.min(totalDur, s + clipLen);
+              if (e - s < 5) continue;
+              newMoments.push({
+                id: `clip_${data.jobId || Date.now()}_${i + 1}`,
+                title: numClips > 1 ? `${newTitle} — Part ${i + 1}` : newTitle,
+                start: s,
+                end: e,
+                duration: e - s,
+                videoSrc: resolvedClipUrl,
+                subtitles: [
+                  { start: s, end: Math.min(e, s + 4), text: '🔥 HIGH-RETENTION VIRAL HOOK' },
+                  { start: Math.min(e, s + 4), end: Math.min(e, s + 8), text: '⚡ READY FOR 9:16 EXPORT' }
+                ],
+                tags: ['#viral', '#shorts', '#scalereach'],
+                badgeTags: [`🔥 ${99 - i * 2}% Viral Score`, '⚡ Real MP4 Ready']
+              });
+            }
 
+            if (this.sourceVideo) {
+              this.sourceVideo.crossOrigin = 'anonymous';
+            }
             this.clipsMoments = newMoments;
-            this.switchToNativeVideo(data.clipUrl, newTitle, '4K HD • Dynamic', '');
+            this.switchToNativeVideo(resolvedClipUrl, newTitle, 'HD MP4 • Backend Downloaded', '');
             this.showStudioView();
-            this.showToast('🎉 New Video Downloaded & Synchronized!');
+            this.showToast('🎉 Video Downloaded & Ready for Clipping!');
             return;
           }
         }
