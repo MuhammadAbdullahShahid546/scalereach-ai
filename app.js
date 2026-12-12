@@ -6128,15 +6128,39 @@ class ScaleReachFullApp {
         }
       }, 300);
     } else {
-      // Direct clip download fallback
-      const directClipUrl = this.activeDownloadedClipUrl || (moment && moment.videoSrc) || (this.sourceVideo && (this.sourceVideo.currentSrc || this.sourceVideo.src)) || '';
+      // Direct clip download fallback (or on-demand Vercel API extraction for YouTube)
+      let directClipUrl = this.activeDownloadedClipUrl || (moment && moment.videoSrc) || (this.sourceVideo && (this.sourceVideo.currentSrc || this.sourceVideo.src)) || '';
+      if (!directClipUrl && this.currentVideoUrl) {
+        try {
+          const backendBase = this.getBackendApiUrl();
+          const resp = await fetch(`${backendBase}/api/process-video`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: this.currentVideoUrl })
+          });
+          if (resp.ok) {
+            const d = await resp.json();
+            if (d && d.success && d.clipUrl) {
+              directClipUrl = d.clipUrl.startsWith('http') ? d.clipUrl : `${backendBase}/${d.clipUrl.replace(/^\/+/, '')}`;
+              this.activeDownloadedClipUrl = directClipUrl;
+            }
+          }
+        } catch (_) {}
+      }
       if (!directClipUrl) {
         cleanupState();
-        this.showToast('Clip source not ready - use the Free Export button instead.');
+        if (this.exportShortBtn) {
+          this.showToast('⚡ Opening Free Export Studio for this YouTube clip...');
+          this.exportShortBtn.click();
+        } else {
+          this.showToast('Clip source not ready - use the Free Export button instead.');
+        }
         return;
       }
       const a = document.createElement('a');
       a.href = directClipUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
       a.download = cleanFileName;
       document.body.appendChild(a);
       a.click();

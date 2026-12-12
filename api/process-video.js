@@ -30,6 +30,25 @@ function extractYouTubeId(url) {
   }
 }
 
+async function readBodySafely(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string' && req.body.trim()) {
+    return JSON.parse(req.body);
+  }
+  return await new Promise((resolve) => {
+    let raw = '';
+    req.on('data', (chunk) => { raw += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch {
+        resolve({});
+      }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 5500) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -66,12 +85,70 @@ async function fetchNoembedMeta(videoUrl) {
   }
 }
 
+async function tryInnerTube(videoId) {
+  const clients = [
+    {
+      clientName: 'ANDROID_VR',
+      clientVersion: '1.60.19',
+      androidSdkVersion: 32,
+      userAgent: 'com.google.android.apps.youtube.vr.oculus/1.60.19 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip'
+    },
+    {
+      clientName: 'IOS',
+      clientVersion: '19.45.4',
+      deviceMake: 'Apple',
+      deviceModel: 'iPhone16,2',
+      userAgent: 'com.google.ios.youtube/19.45.4 (iPhone16,2; U; CPU iOS 18_1_0 like Mac OS X;)'
+    }
+  ];
+
+  for (const client of clients) {
+    try {
+      const data = await fetchJsonWithTimeout(
+        'https://www.youtube.com/youtubei/v1/player?prettyPrint=false',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': client.userAgent
+          },
+          body: JSON.stringify({
+            videoId,
+            context: { client: { ...client, hl: 'en', gl: 'US' } },
+            contentCheckOk: true,
+            racyCheckOk: true
+          })
+        },
+        5500
+      );
+
+      const streaming = data && data.streamingData;
+      const formats = streaming && Array.isArray(streaming.formats) ? streaming.formats : [];
+      const mp4 = formats
+        .filter((f) => f && f.url && (!f.mimeType || f.mimeType.includes('video/mp4')))
+        .sort((a, b) => (Number(b.height) || 0) - (Number(a.height) || 0));
+
+      const chosen = mp4[0] || formats.find((f) => f && f.url);
+      if (chosen && chosen.url) {
+        const details = (data && data.videoDetails) || {};
+        return {
+          clipUrl: chosen.url,
+          title: details.title || '',
+          duration: Number(details.lengthSeconds) || 60,
+          thumbnail: (details.thumbnail && details.thumbnail.thumbnails && details.thumbnail.thumbnails.slice(-1)[0].url) || '',
+          provider: `innertube (${client.clientName})`
+        };
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+
 async function tryPiped(videoId) {
   for (const base of PIPED_INSTANCES) {
     try {
-      const data = await fetchJsonWithTimeout(`${base}/streams/${videoId}`, {}, 5000);
+      const data = await fetchJsonWithTimeout(`${base}/streams/${videoId}`, {}, 4500);
       const streams = Array.isArray(data.videoStreams) ? data.videoStreams : [];
-      // Prefer muxed MP4 stream (has both audio + video)
       const muxed = streams
         .filter((s) => s && s.url && s.videoOnly === false && (!s.mimeType || s.mimeType.includes('mp4')))
         .sort((a, b) => (parseInt(b.quality, 10) || 0) - (parseInt(a.quality, 10) || 0));
@@ -94,7 +171,7 @@ async function tryPiped(videoId) {
 async function tryInvidious(videoId) {
   for (const base of INVIDIOUS_INSTANCES) {
     try {
-      const data = await fetchJsonWithTimeout(`${base}/api/v1/videos/${videoId}`, {}, 5000);
+      const data = await fetchJsonWithTimeout(`${base}/api/v1/videos/${videoId}`, {}, 4500);
       const formats = Array.isArray(data.formatStreams) ? data.formatStreams : [];
       const mp4Formats = formats
         .filter((f) => f && f.url && (!f.type || f.type.includes('video/mp4')))
@@ -127,14 +204,13 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    const body = await readBodySafely(req);
     const inputUrl = String(body.url || body.videoUrl || '').trim();
 
     if (!inputUrl || (!inputUrl.startsWith('http://') && !inputUrl.startsWith('https://'))) {
       return res.status(400).json({ success: false, error: 'Valid http/https video URL is required.' });
     }
 
-    // Direct MP4/WebM/MOV link passthrough
     if (/\.(mp4|webm|mov)(\?.*)?$/i.test(inputUrl)) {
       return res.status(200).json({
         success: true,
@@ -156,12 +232,12 @@ module.exports = async (req, res) => {
       });
     }
 
-    const [meta, pipedResult] = await Promise.all([
+    const [meta, innerResult] = await Promise.all([
       fetchNoembedMeta(inputUrl),
-      tryPiped(ytId)
+      tryInnerTube(ytId)
     ]);
 
-    const extracted = pipedResult || (await tryInvidious(ytId));
+    const extracted = innerResult || (await tryPiped(ytId)) || (await tryInvidious(ytId));
 
     if (extracted && extracted.clipUrl) {
       return res.status(200).json({
@@ -181,7 +257,7 @@ module.exports = async (req, res) => {
       fallbackToEmbed: true,
       title: meta.title || 'YouTube Video',
       thumbnail: meta.thumbnail || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
-      error: 'All public stream mirrors were busy; falling back to player.'
+      error: 'YouTube stream extraction blocked on public mirrors; falling back to player.'
     });
   } catch (err) {
     return res.status(500).json({
