@@ -6688,3 +6688,617 @@ body:has(.dola-dashboard:not([hidden])) .right-down-get-clips-btn {
     font-size: clamp(0.8rem, 4vw, 0.95rem);
   }
 }
+
+
+/* ==========================================================================
+   TOP-LEFT LIGHT / DARK THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #EDEDED;
+  font-family: 'Geist', 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(0, 114, 245, 0.18);
+  border-color: rgba(0, 114, 245, 0.55);
+  color: #FFFFFF;
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.theme-toggle-btn .theme-icon-sun {
+  display: none;
+  color: #F59E0B;
+}
+
+.theme-toggle-btn .theme-icon-moon {
+  display: inline-block;
+  color: #38BDF8;
+}
+
+body.light-theme .theme-toggle-btn {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+body.light-theme .theme-toggle-btn:hover {
+  background: #E2E8F0;
+  border-color: #0072F5;
+}
+
+body.light-theme .theme-toggle-btn .theme-icon-sun {
+  display: inline-block;
+}
+
+body.light-theme .theme-toggle-btn .theme-icon-moon {
+  display: none;
+}
+
+/* ==========================================================================
+   PRO AI CREATION STUDIO (#dolaDashboard) - DARK & LIGHT STUDIO DESIGN
+   ========================================================================== */
+.dola-dashboard {
+  font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background: #05070B !important;
+  color: #F8FAFC !important;
+}
+
+.dola-sidebar {
+  background: #0A0D14 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 14px 12px !important;
+}
+
+.dola-brand-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+
+.dola-brand-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(0, 114, 245, 0.18);
+  color: #38BDF8;
+  border: 1px solid rgba(0, 114, 245, 0.35);
+}
+
+.dola-nav-item,
+.dola-history-item {
+  color: #94A3B8 !important;
+  border-radius: 10px !important;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dola-nav-item:hover,
+.dola-history-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #FFFFFF !important;
+}
+
+.dola-nav-item.active {
+  background: rgba(0, 114, 245, 0.15) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(0, 114, 245, 0.35);
+  font-weight: 600 !important;
+}
+
+.dola-nav-item small {
+  background: rgba(0, 114, 245, 0.2) !important;
+  color: #38BDF8 !important;
+}
+
+.dola-icon-button {
+  color: #CBD5E1 !important;
+}
+
+.dola-icon-button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+}
+
+.dola-workspace {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 114, 245, 0.08) 0%, #05070B 55%) !important;
+}
+
+.dola-topbar {
+  justify-content: space-between !important;
+  padding: 0 20px !important;
+  min-height: 58px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(5, 7, 11, 0.75);
+  backdrop-filter: blur(12px);
+}
+
+.dola-topbar-left,
+.dola-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dola-studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  color: #CBD5E1;
+}
+
+.dola-studio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0072F5;
+  box-shadow: 0 0 8px #38BDF8;
+}
+
+.dola-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #E2E8F0;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dola-exit-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+/* Pro Welcome Hero inside Studio */
+.dola-welcome-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 36px 16px 20px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.dola-welcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: rgba(0, 114, 245, 0.12);
+  border: 1px solid rgba(0, 114, 245, 0.35);
+  color: #38BDF8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.dola-welcome-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #FFFFFF 0%, #93C5FD 60%, #0072F5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dola-welcome-subtitle {
+  margin: 0 0 28px;
+  max-width: 540px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #94A3B8;
+}
+
+.dola-starter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.dola-starter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  color: #E2E8F0;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.dola-starter-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 114, 245, 0.55);
+  background: rgba(0, 114, 245, 0.09);
+  box-shadow: 0 8px 24px rgba(0, 114, 245, 0.15);
+}
+
+.dola-starter-icon {
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.dola-starter-card strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.dola-starter-card span:last-child {
+  font-size: 12.5px;
+  color: #94A3B8;
+}
+
+/* Pro Composer in Studio */
+.dola-composer {
+  background: #0D111A !important;
+  border: 1px solid rgba(0, 114, 245, 0.35) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 114, 245, 0.12) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dola-composer:focus-within {
+  border-color: #0072F5 !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 114, 245, 0.28) !important;
+}
+
+.dola-prompt {
+  color: #F8FAFC !important;
+}
+
+.dola-prompt::placeholder {
+  color: #64748B !important;
+}
+
+.dola-tool-button {
+  color: #CBD5E1 !important;
+}
+
+.dola-tool-button:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+}
+
+.dola-toolbar-divider {
+  border-left-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dola-media-toggle {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dola-media-toggle button {
+  color: #94A3B8 !important;
+}
+
+.dola-media-toggle button.selected {
+  background: #0072F5 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(0, 114, 245, 0.4);
+}
+
+.dola-send-button {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+.dola-send-button:hover {
+  background: #0072F5 !important;
+  color: #FFFFFF !important;
+}
+
+.dola-chat-bubble.ai {
+  background: #111827 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dola-popover {
+  background: #0F172A !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+}
+
+.dola-ratio-option,
+.dola-style-option {
+  color: #CBD5E1 !important;
+}
+
+.dola-ratio-option:hover,
+.dola-style-option:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ==========================================================================
+   GLOBAL LIGHT THEME (body.light-theme) - AUTO-MANAGES ENTIRE WEBSITE
+   ========================================================================== */
+body.light-theme,
+body.light-theme.dashboard-body,
+body.light-theme .app-layout,
+body.light-theme .app-main-viewport,
+body.light-theme .content-scroll-container,
+body.light-theme #homeDashboardView,
+body.light-theme #configureView,
+body.light-theme #studioView {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .top-nav-bar.vercel-nav {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+body.light-theme .vercel-brand-text,
+body.light-theme .vercel-hero-heading-centerleft,
+body.light-theme .vercel-option-item .vercel-opt-title,
+body.light-theme .mindset-main-title,
+body.light-theme .mindset-heading,
+body.light-theme .mindset-founder-name,
+body.light-theme .v-feature-title,
+body.light-theme .demo-section-header h3,
+body.light-theme .demo-card-info h4,
+body.light-theme .setting-title-box h3,
+body.light-theme .card-header h3 {
+  color: #0F172A !important;
+}
+
+body.light-theme .vercel-hero-heading-centerleft .v-gradient-text {
+  background: linear-gradient(135deg, #0072F5 0%, #0284C7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.light-theme .vercel-badge-pill,
+body.light-theme .v-status-tag {
+  background: #EFF6FF !important;
+  border-color: #BFDBFE !important;
+  color: #1D4ED8 !important;
+}
+
+body.light-theme .v-btn-pill-primary,
+body.light-theme .right-down-get-clips-btn {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+}
+
+body.light-theme .vercel-option-item .vercel-opt-desc,
+body.light-theme .mindset-subtitle,
+body.light-theme .mindset-desc-p1,
+body.light-theme .v-feature-desc,
+body.light-theme .demo-section-header p,
+body.light-theme .demo-card-info p {
+  color: #475569 !important;
+}
+
+body.light-theme .vercel-option-item {
+  border-bottom-color: #E2E8F0 !important;
+}
+
+body.light-theme .mindset-feature-card,
+body.light-theme .v-feature-block,
+body.light-theme .demo-video-card,
+body.light-theme .card,
+body.light-theme .yt-modal-card {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.light-theme .mindset-stat-box,
+body.light-theme .caption-card-item {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+}
+
+body.light-theme .cap-label-name {
+  color: #0F172A !important;
+}
+
+body.light-theme .vercel-site-footer {
+  background: #FFFFFF !important;
+  border-top-color: #E2E8F0 !important;
+}
+
+body.light-theme .v-footer-brand {
+  color: #0F172A !important;
+}
+
+body.light-theme .v-footer-links a {
+  color: #475569 !important;
+}
+
+/* Light Theme for Hidden Studio (#dolaDashboard) */
+body.light-theme .dola-dashboard {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-sidebar {
+  background: #F8FAFC !important;
+  border-right: 1px solid #E2E8F0 !important;
+}
+
+body.light-theme .dola-brand-name {
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-nav-item,
+body.light-theme .dola-history-item {
+  color: #334155 !important;
+}
+
+body.light-theme .dola-nav-item:hover,
+body.light-theme .dola-history-item:hover {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-nav-item.active {
+  background: #EFF6FF !important;
+  color: #0072F5 !important;
+  border-color: #BFDBFE !important;
+}
+
+body.light-theme .dola-workspace {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 114, 245, 0.05) 0%, #FFFFFF 55%) !important;
+}
+
+body.light-theme .dola-topbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-bottom-color: #E2E8F0 !important;
+}
+
+body.light-theme .dola-icon-button {
+  color: #334155 !important;
+}
+
+body.light-theme .dola-icon-button:hover {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-studio-pill,
+body.light-theme .dola-exit-btn {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-welcome-title {
+  background: linear-gradient(135deg, #0F172A 0%, #0072F5 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+body.light-theme .dola-welcome-subtitle {
+  color: #475569 !important;
+}
+
+body.light-theme .dola-starter-card {
+  background: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+  color: #334155 !important;
+}
+
+body.light-theme .dola-starter-card strong {
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-starter-card span:last-child {
+  color: #64748B !important;
+}
+
+body.light-theme .dola-starter-card:hover {
+  background: #EFF6FF !important;
+  border-color: #0072F5 !important;
+}
+
+body.light-theme .dola-composer {
+  background: #FFFFFF !important;
+  border-color: #93C5FD !important;
+  box-shadow: 0 10px 30px rgba(0, 114, 245, 0.1) !important;
+}
+
+body.light-theme .dola-prompt {
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-tool-button {
+  color: #334155 !important;
+}
+
+body.light-theme .dola-tool-button:hover {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-media-toggle {
+  background: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+body.light-theme .dola-media-toggle button {
+  color: #475569 !important;
+}
+
+body.light-theme .dola-send-button {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+
+body.light-theme .dola-send-button:hover {
+  background: #0072F5 !important;
+}
+
+body.light-theme .dola-chat-bubble.ai {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #E2E8F0 !important;
+}
+
+body.light-theme .dola-popover {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .dola-ratio-option,
+body.light-theme .dola-style-option {
+  color: #334155 !important;
+}
+
+@media (max-width: 640px) {
+  .dola-starter-grid {
+    grid-template-columns: 1fr;
+  }
+  .dola-studio-pill {
+    display: none;
+  }
+}

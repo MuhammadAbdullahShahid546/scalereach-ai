@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261213_v27">
+  <link rel="stylesheet" href="styles.css?v=20261213_prostudio_v28">
 </head>
 <body class="dashboard-body">
 
@@ -37,6 +37,11 @@
       <!-- Vercel-Style Sticky Navigation Header (64px) with ScaleReach Logo -->
       <header class="top-nav-bar vercel-nav" id="mainHeaderBar">
         <div class="nav-left-group">
+          <button class="theme-toggle-btn" id="globalThemeToggleBtn" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark Mode">
+            <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <span class="theme-toggle-label">Dark</span>
+          </button>
           <a href="#" class="top-nav-brand vercel-brand" id="topNavBrandLogo" title="ScaleReach AI" onclick="if(window.app){window.app.showHomeScreen(); return false;}">
             <img src="scalereach_logo.jpg?v=20261123" alt="ScaleReach" class="top-brand-logo-img">
             <span class="vercel-brand-text">ScaleReach</span>
@@ -1221,31 +1226,100 @@
     <aside class="dola-sidebar" id="dolaSidebar" aria-label="Main navigation">
       <div class="dola-brand-row">
         <img src="sora-icon.png" alt="Sora Logo" class="sora-logo-img">
-        <span class="dola-brand-name">Sora</span>
-        <button class="dola-icon-button dola-search-button" type="button" aria-label="Search">⌕</button>
+        <span class="dola-brand-name">ScaleReach <small class="dola-brand-tag">Studio</small></span>
+        <button class="dola-icon-button dola-search-button" type="button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
       </div>
 
       <nav class="dola-main-nav" aria-label="Main menu">
-        <button class="dola-nav-item" type="button"><span aria-hidden="true">◷</span>New Chat</button>
-        <button class="dola-nav-item" type="button"><span aria-hidden="true">◷</span>Scheduled Tasks</button>
-        <button class="dola-nav-item active" type="button" aria-current="page"><span aria-hidden="true">⊞</span>AI Creation</button>
-        <button class="dola-nav-item" type="button"><span aria-hidden="true">▢</span>Library <small>New</small></button>
-        <button class="dola-nav-item" type="button"><span aria-hidden="true">◇</span>Skills · Connectors</button>
+        <button class="dola-nav-item" id="dolaNewChatNavBtn" type="button">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></span>
+          New Creation
+        </button>
+        <button class="dola-nav-item" type="button">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+          Scheduled Tasks
+        </button>
+        <button class="dola-nav-item active" type="button" aria-current="page">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></span>
+          AI Creation
+        </button>
+        <button class="dola-nav-item" type="button">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span>
+          Library <small>New</small>
+        </button>
+        <button class="dola-nav-item" type="button">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
+          Skills &middot; Connectors
+        </button>
       </nav>
 
       <div class="dola-side-section dola-recents">
         <p class="dola-section-label">Recents</p>
         <div class="dola-history-list dola-video-history" id="dolaVideoHistory" aria-live="polite">
-          <p class="dola-history-empty">Your chats will appear here.</p>
+          <p class="dola-history-empty">Your generations will appear here.</p>
         </div>
       </div>
     </aside>
 
     <section class="dola-workspace" aria-label="AI Creation workspace">
       <header class="dola-topbar">
-        <button class="dola-icon-button dola-sidebar-toggle" id="dolaSidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">◧</button>
-        <button class="dola-icon-button" type="button" aria-label="New creation">▱</button>
+        <div class="dola-topbar-left">
+          <button class="theme-toggle-btn dola-theme-btn" id="dolaThemeToggleBtn" type="button" aria-label="Toggle Light or Dark mode" title="Switch Light / Dark Mode">
+            <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <span class="theme-toggle-label">Dark</span>
+          </button>
+          <button class="dola-icon-button dola-sidebar-toggle" id="dolaSidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          </button>
+          <div class="dola-studio-pill">
+            <span class="dola-studio-dot"></span>
+            <span>AI Video &amp; Image Engine</span>
+          </div>
+        </div>
+        <div class="dola-topbar-right">
+          <button class="dola-exit-btn" id="dolaExitStudioBtn" type="button" title="Back to ScaleReach">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span>Exit Studio</span>
+          </button>
+        </div>
       </header>
+
+      <template id="dolaWelcomeTemplate">
+        <div class="dola-welcome-hero">
+          <div class="dola-welcome-badge">
+            <span class="dola-studio-dot"></span>
+            <span>SCALEREACH AI CREATION STUDIO</span>
+          </div>
+          <h1 class="dola-welcome-title">What will you create today?</h1>
+          <p class="dola-welcome-subtitle">Generate cinematic AI videos, product commercials, and photorealistic visuals with character consistency.</p>
+          <div class="dola-starter-grid">
+            <button type="button" class="dola-starter-card" data-mode="Video" data-prompt="Cinematic 4K drone flyover through neon-lit rain-soaked cyberpunk Tokyo streets at midnight, volumetric fog, anamorphic lens flare">
+              <span class="dola-starter-icon">🎬</span>
+              <strong>Cinematic Drone Shot</strong>
+              <span>Neon cyberpunk city flyover in 4K</span>
+            </button>
+            <button type="button" class="dola-starter-card" data-mode="Video" data-prompt="Luxury studio product commercial of a sleek matte-black smartwatch rotating in slow motion with dramatic rim lighting and water droplets">
+              <span class="dola-starter-icon">⚡</span>
+              <strong>Product Commercial</strong>
+              <span>Sleek studio ad with rim lighting</span>
+            </button>
+            <button type="button" class="dola-starter-card" data-mode="Video" data-prompt="Golden hour portrait of a futuristic astronaut standing on a misty mountain ridge looking at two moons in the twilight sky">
+              <span class="dola-starter-icon">🌌</span>
+              <strong>Sci-Fi Storytelling</strong>
+              <span>Golden hour astronaut on mountain ridge</span>
+            </button>
+            <button type="button" class="dola-starter-card" data-mode="Image" data-prompt="Ultra-detailed editorial fashion portrait in crisp studio lighting, minimalist monochrome backdrop, shallow depth of field, 85mm lens">
+              <span class="dola-starter-icon">✨</span>
+              <strong>Studio Editorial</strong>
+              <span>Crisp 85mm portrait photography</span>
+            </button>
+          </div>
+        </div>
+      </template>
+
       <div class="dola-chat-scroll" id="dolaChatScroll">
         <div class="dola-chat-thread" id="dolaChatThread">
           <p class="dola-chat-empty">Describe a video to get started.</p>
@@ -1253,24 +1327,34 @@
       </div>
       <form class="dola-composer dola-chat-composer" id="dolaComposer">
             <label class="sr-only" for="dolaPrompt">Describe your image</label>
-            <textarea class="dola-prompt" id="dolaPrompt" placeholder="Describe your image" rows="2"></textarea>
+            <textarea class="dola-prompt" id="dolaPrompt" placeholder="Describe the video or image you want to generate..." rows="2"></textarea>
             <div class="dola-ref-chip hidden" id="dolaRefChip">
               <img class="dola-ref-thumb" id="dolaRefThumb" alt="Character reference preview">
               <span class="dola-ref-label">Character reference</span>
               <button class="dola-ref-remove" id="dolaRefRemove" type="button" aria-label="Remove character reference">&times;</button>
             </div>
             <div class="dola-composer-toolbar">
-              <button class="dola-tool-button dola-add-button" type="button" aria-label="Add attachment">+</button>
+              <button class="dola-tool-button dola-add-button" type="button" aria-label="Add attachment" title="Attach media">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </button>
               <span class="dola-toolbar-divider" aria-hidden="true"></span>
-              <button class="dola-tool-button dola-ref-button" id="dolaRefButton" type="button" aria-label="Upload character reference" title="Upload Character Reference"><span aria-hidden="true">👤</span></button>
+              <button class="dola-tool-button dola-ref-button" id="dolaRefButton" type="button" aria-label="Upload character reference" title="Upload Character Reference">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </button>
               <input type="file" id="dolaRefInput" class="hidden-input" accept="image/png,image/jpeg,image/webp">
               <div class="dola-media-toggle" role="group" aria-label="Creation type">
                 <button class="selected" type="button" data-mode="Image" aria-pressed="true">Image</button>
                 <button type="button" data-mode="Video" aria-pressed="false">Video</button>
               </div>
-              <button class="dola-tool-button dola-option-button dola-model-button" type="button"><span aria-hidden="true">✦</span> Model <strong id="dolaModelName">Seedance 4.5</strong><span aria-hidden="true">›</span></button>
+              <button class="dola-tool-button dola-option-button dola-model-button" type="button">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Model <strong id="dolaModelName">Seedance 4.5</strong><span aria-hidden="true">›</span>
+              </button>
               <div class="dola-dropdown-wrap dola-video-only">
-                <button class="dola-tool-button dola-option-button" id="dolaVideoRatioButton" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">☷</span> <strong id="dolaVideoRatioValue">Auto</strong> · <strong id="dolaVideoDurationValue">10s</strong><span aria-hidden="true">›</span></button>
+                <button class="dola-tool-button dola-option-button" id="dolaVideoRatioButton" type="button" aria-haspopup="true" aria-expanded="false">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect></svg>
+                  <strong id="dolaVideoRatioValue">Auto</strong> · <strong id="dolaVideoDurationValue">10s</strong><span aria-hidden="true">›</span>
+                </button>
                 <div class="dola-popover dola-video-ratio-menu" id="dolaVideoRatioMenu" role="listbox" aria-label="Aspect ratio and duration" hidden>
                   <p class="dola-popover-title">Aspect ratio</p>
                   <div class="dola-ratio-grid">
@@ -1501,6 +1585,29 @@
   <script>
     // Vercel Sticky Navbar Scroll State & Right-Down Button Handlers
     document.addEventListener('DOMContentLoaded', () => {
+      // ======================================================================
+      // GLOBAL LIGHT / DARK THEME MANAGER (Top-Left Toggle)
+      // ======================================================================
+      const THEME_KEY = 'scalereach_theme_mode';
+      const applyGlobalTheme = (mode) => {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('light-theme', isLight);
+        document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(isLight));
+          const lbl = btn.querySelector('.theme-toggle-label');
+          if (lbl) lbl.textContent = isLight ? 'Light' : 'Dark';
+        });
+        try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+      };
+      const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; } })();
+      applyGlobalTheme(savedTheme === 'light' ? 'light' : 'dark');
+      document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+          applyGlobalTheme(next);
+        });
+      });
+
       const correctPasscode = "UFA@!1782009@!";
       const founderPasswordTrigger = document.getElementById('founderPasswordTrigger');
       const founderPasswordDialog = document.getElementById('founderPasswordDialog');
@@ -1688,10 +1795,29 @@
       const renderChatThread = (entries) => {
         dolaChatThread.replaceChildren();
         if (!entries.length) {
-          const empty = document.createElement('p');
-          empty.className = 'dola-chat-empty';
-          empty.textContent = 'Describe a video to get started.';
-          dolaChatThread.append(empty);
+          const tpl = document.getElementById('dolaWelcomeTemplate');
+          if (tpl && tpl.content) {
+            dolaChatThread.append(tpl.content.cloneNode(true));
+            dolaChatThread.querySelectorAll('.dola-starter-card').forEach((card) => {
+              card.addEventListener('click', () => {
+                const mode = card.getAttribute('data-mode');
+                const promptText = card.getAttribute('data-prompt') || '';
+                if (mode) {
+                  const modeBtn = document.querySelector(`.dola-media-toggle button[data-mode="${mode}"]`);
+                  if (modeBtn) modeBtn.click();
+                }
+                if (dolaPrompt) {
+                  dolaPrompt.value = promptText;
+                  dolaPrompt.focus();
+                }
+              });
+            });
+          } else {
+            const empty = document.createElement('p');
+            empty.className = 'dola-chat-empty';
+            empty.textContent = 'Describe a video to get started.';
+            dolaChatThread.append(empty);
+          }
           return;
         }
 
@@ -1778,6 +1904,26 @@
 
       const dolaSidebar = document.getElementById('dolaSidebar');
       const dolaSidebarToggle = document.getElementById('dolaSidebarToggle');
+      const dolaExitStudioBtn = document.getElementById('dolaExitStudioBtn');
+      const dolaNewChatNavBtn = document.getElementById('dolaNewChatNavBtn');
+      if (dolaExitStudioBtn && dolaDashboard) {
+        dolaExitStudioBtn.addEventListener('click', () => {
+          dolaDashboard.hidden = true;
+          document.body.classList.remove('dola-dashboard-active');
+          const appLayout = document.querySelector('.app-layout');
+          if (appLayout) appLayout.hidden = false;
+          document.title = 'ScaleReach AI - Free AI Video Repurposing & Viral Clips';
+        });
+      }
+      if (dolaNewChatNavBtn) {
+        dolaNewChatNavBtn.addEventListener('click', () => {
+          renderChatThread([]);
+          if (dolaPrompt) {
+            dolaPrompt.value = '';
+            dolaPrompt.focus();
+          }
+        });
+      }
       if (dolaSidebar && dolaSidebarToggle) {
         const dolaIsMobile = () => window.matchMedia('(max-width: 700px)').matches;
         const syncDolaSidebar = () => {
