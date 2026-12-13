@@ -6037,7 +6037,7 @@ class ScaleReachFullApp {
     this.startExportProcess(idx);
   }
 
-  startExportProcess(targetClipIdx) {
+  async startExportProcess(targetClipIdx) {
     if (this.isRecording) {
       this.showToast('Another export is already in progress, please wait... ⏳');
       return;
