@@ -4733,6 +4733,60 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
   }
 }
 
+/* ===== Google Completion Certificate (Certificate Panel) ===== */
+.congrats-card {
+  background: #FFFFFF;
+  border: 1px solid #DADCE0;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem 2.8rem;
+  text-align: center;
+}
+
+.congrats-heading {
+  color: #5F6368;
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.congrats-icon {
+  display: block;
+  margin: 0 auto 2rem;
+}
+
+.congrats-title {
+  color: #202124;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+
+.congrats-meta {
+  color: #202124;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.congrats-divider {
+  width: 100%;
+  max-width: 640px;
+  height: 1px;
+  background: #DADCE0;
+  margin: 0 auto 1.6rem;
+}
+
+.congrats-id {
+  color: #5F6368;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
 /* ===== Google Cloud Completions (Badges Panel) ===== */
 .completions-wrap {
   background: transparent;
