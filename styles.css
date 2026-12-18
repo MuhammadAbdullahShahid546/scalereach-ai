@@ -4528,23 +4528,23 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
   min-height: calc(100vh - 130px);
   display: flex;
   flex-direction: column;
-  background: #F8F9FA;
+  background: transparent;
   margin-inline: calc(-1 * clamp(12px, 3vw, 40px));
   padding: 0.8rem 0 0;
 }
 
 #certificateBadgesView .cert-tabs-bar {
   margin-top: 0.6rem;
-  background: #FFFFFF;
-  border-color: #DADCE0;
+  background: rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 #certificateBadgesView .cert-tab-btn {
-  color: #5F6368;
+  color: #94A3B8;
 }
 
 #certificateBadgesView .cert-tab-btn:hover {
-  color: #202124;
+  color: #E2E8F0;
 }
 
 #certificateBadgesView .cert-panel {
@@ -4737,13 +4737,13 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
 .completions-wrap {
   background: transparent;
   border-radius: 0;
-  padding: 1.6rem 0 2.5rem;
+  padding: 1.6rem clamp(12px, 3vw, 40px) 2.5rem;
   text-align: left;
   width: 100%;
 }
 
 .completions-count {
-  color: #202124;
+  color: #94A3B8;
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 2.2rem;
@@ -4840,7 +4840,7 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
 }
 
 .completion-title {
-  color: #202124;
+  color: #EDEDED;
   font-size: 1.12rem;
   font-weight: 600;
   line-height: 1.45;
@@ -4848,7 +4848,7 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
 }
 
 .completion-date {
-  color: #5F6368;
+  color: #94A3B8;
   font-size: 0.95rem;
   margin-top: 0.35rem;
 }
