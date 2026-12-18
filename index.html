@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218_big_arrow_v30">
+  <link rel="stylesheet" href="styles.css?v=20261218_cert_view_v31">
 </head>
 <body class="dashboard-body">
 
@@ -178,7 +178,7 @@
                       <div class="mindset-metric-value">0%</div>
                       <div class="mindset-metric-label">SUBSCRIPTION FLUFF</div>
                     </div>
-                    <div class="mindset-metric-box mindset-metric-cta" id="certBadgeMetricBox" onclick="if(window.app){window.app.showConfigureView();}" style="cursor: pointer;" title="Open Certificate & Badges">
+                    <div class="mindset-metric-box mindset-metric-cta" id="certBadgeMetricBox" onclick="if(window.app){window.app.showCertificateBadgesView();}" style="cursor: pointer;" title="Open Certificate & Badges">
                       <div class="mindset-metric-value">&#10003; Verified</div>
                       <div class="mindset-metric-label">CERTIFICATE &amp; BADGES <span class="metric-cta-arrow">&rarr;</span></div>
                     </div>
@@ -1209,6 +1209,86 @@
 
             </div>
 
+          </div>
+
+        </section>
+
+        <!-- ==================================================================
+             SCREEN 4: CERTIFICATE & BADGES VIEW (TOP CENTER DUAL TABS)
+             ================================================================== -->
+        <section class="view-screen hidden" id="certificateBadgesView">
+
+          <div class="top-back-row">
+            <button class="back-link-btn" id="backToHomeFromCertBtn">
+              <span>&larr;</span> Back to Dashboard
+            </button>
+          </div>
+
+          <!-- Top Center: 2 Position Tabs (Certificate | Badges) -->
+          <div class="cert-tabs-bar" id="certTabsBar">
+            <button class="cert-tab-btn active" id="certTabCertificate" data-tab="certificate" type="button">
+              🎓 Certificate
+            </button>
+            <button class="cert-tab-btn" id="certTabBadges" data-tab="badges" type="button">
+              🏅 Badges
+            </button>
+          </div>
+
+          <!-- Panel 1: Certificate -->
+          <div class="cert-panel" id="certPanelCertificate">
+            <div class="certificate-card">
+              <div class="certificate-inner">
+                <div class="certificate-brand">
+                  <img src="logo.svg" alt="ScaleReach" class="certificate-logo-img">
+                  <span>ScaleReach AI</span>
+                </div>
+                <div class="certificate-seal">&#10003;</div>
+                <h2 class="certificate-title">Certificate of Verification</h2>
+                <p class="certificate-subtitle">This certifies that the account holder is operating the authentic ScaleReach AI Clipping Suite with verified founder authorization.</p>
+                <div class="certificate-name">Muhammad Abdullah Shahid</div>
+                <div class="certificate-role">Founder of ScaleReach &amp; AI Strategist</div>
+                <div class="certificate-footer-row">
+                  <span class="certificate-issue">Issued: December 2026</span>
+                  <span class="certificate-id">Certificate ID: SR-AI-2026-001</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Badges -->
+          <div class="cert-panel hidden" id="certPanelBadges">
+            <div class="badges-grid">
+              <div class="badge-card">
+                <span class="badge-icon">&#10003;</span>
+                <strong>Verified Founder</strong>
+                <span>Authentic ScaleReach account holder</span>
+              </div>
+              <div class="badge-card">
+                <span class="badge-icon">&#128293;</span>
+                <strong>Viral Engine Pro</strong>
+                <span>High-retention 9:16 clip exporter</span>
+              </div>
+              <div class="badge-card">
+                <span class="badge-icon">&#128737;</span>
+                <strong>Privacy Shield</strong>
+                <span>100% in-browser, zero data tracking</span>
+              </div>
+              <div class="badge-card">
+                <span class="badge-icon">&#9889;</span>
+                <strong>Free Forever</strong>
+                <span>Zero subscription &amp; zero watermarks</span>
+              </div>
+              <div class="badge-card">
+                <span class="badge-icon">&#127942;</span>
+                <strong>Top Retention Suite</strong>
+                <span>8 viral caption styles unlocked</span>
+              </div>
+              <div class="badge-card">
+                <span class="badge-icon">&#127894;</span>
+                <strong>Open AI Builder</strong>
+                <span>Client-side FFmpeg WebAssembly enabled</span>
+              </div>
+            </div>
           </div>
 
         </section>

@@ -26,6 +26,7 @@ class ScaleReachFullApp {
     this.homeDashboardView = document.getElementById('homeDashboardView');
     this.configureView = document.getElementById('configureView');
     this.studioView = document.getElementById('studioView');
+    this.certificateBadgesView = document.getElementById('certificateBadgesView');
 
     // Breadcrumbs & Nav
     this.crumbDashboard = document.getElementById('crumbDashboard');
@@ -1881,6 +1882,7 @@ class ScaleReachFullApp {
     this.bindViralCaptionsStudio();
     this.bindCapCutEffects();
     this.bindExport();
+    this.bindCertificateBadgesView();
 
     // Start video source and 9:16 rendering loop
     this.setupDemoVideoSource();
@@ -3970,6 +3972,7 @@ class ScaleReachFullApp {
   showHomeScreen() {
     this.configureView.classList.add('hidden');
     this.studioView.classList.add('hidden');
+    this.certificateBadgesView.classList.add('hidden');
     this.homeDashboardView.classList.remove('hidden');
 
     if (this.crumbCurrent) this.crumbCurrent.textContent = 'Videos';
@@ -3986,6 +3989,7 @@ class ScaleReachFullApp {
   showConfigureView() {
     this.homeDashboardView.classList.add('hidden');
     this.studioView.classList.add('hidden');
+    this.certificateBadgesView.classList.add('hidden');
     this.configureView.classList.remove('hidden');
 
     // Hide floating button on configure screen
@@ -3996,9 +4000,50 @@ class ScaleReachFullApp {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  showCertificateBadgesView() {
+    this.homeDashboardView.classList.add('hidden');
+    this.configureView.classList.add('hidden');
+    this.studioView.classList.add('hidden');
+    this.certificateBadgesView.classList.remove('hidden');
+
+    // Hide floating button on certificate screen
+    const floatBtn = document.getElementById('floatingRightDownBtn');
+    if (floatBtn) floatBtn.style.display = 'none';
+
+    if (this.crumbCurrent) this.crumbCurrent.textContent = 'Certificate & Badges';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  bindCertificateBadgesView() {
+    const certTabCertificate = document.getElementById('certTabCertificate');
+    const certTabBadges = document.getElementById('certTabBadges');
+    const panelCertificate = document.getElementById('certPanelCertificate');
+    const panelBadges = document.getElementById('certPanelBadges');
+
+    const activateCertTab = (tabName) => {
+      if (certTabCertificate) certTabCertificate.classList.toggle('active', tabName === 'certificate');
+      if (certTabBadges) certTabBadges.classList.toggle('active', tabName === 'badges');
+      if (panelCertificate) panelCertificate.classList.toggle('hidden', tabName !== 'certificate');
+      if (panelBadges) panelBadges.classList.toggle('hidden', tabName !== 'badges');
+    };
+
+    if (certTabCertificate) {
+      certTabCertificate.addEventListener('click', () => activateCertTab('certificate'));
+    }
+    if (certTabBadges) {
+      certTabBadges.addEventListener('click', () => activateCertTab('badges'));
+    }
+
+    const backBtn = document.getElementById('backToHomeFromCertBtn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => this.showHomeScreen());
+    }
+  }
+
   showStudioView() {
     this.homeDashboardView.classList.add('hidden');
     this.configureView.classList.add('hidden');
+    this.certificateBadgesView.classList.add('hidden');
     this.studioView.classList.remove('hidden');
 
     // Hide floating button on studio screen
