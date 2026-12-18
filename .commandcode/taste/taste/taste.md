@@ -1,5 +1,5 @@
 # Taste
-- Prefers clean JavaScript for click handlers and DOM manipulation when implementing UI features. Confidence: 0.7
+- Prefers clean, production-ready JavaScript for click handlers and DOM manipulation when implementing UI features. Confidence: 0.75
 - When implementing UI from provided screenshots, match them exactly (layout, white background, subtle shadow, rounded corners); screenshots are the source of truth for styling details. Confidence: 0.8
 - Supplies UI features as precise enumerated specs with exact values and behaviors (option lists, slider min/max/default, accent colors, active-state styling, outside-click dismiss, mode-gated visibility) and expects every stated value and behavior implemented verbatim. Confidence: 0.7
 - Never hardcode API keys/secrets in code — read them from environment variables (e.g., process.env.SEEDANCE_API_KEY) for authorization headers. Confidence: 0.9
@@ -7,3 +7,10 @@
 - When implementing external API/engine integrations, wants complete production-ready logic against real services — no placeholder names, mocks, or demo responses ("Do not use any placeholder names for APIs"). Confidence: 0.85
 - Expects integration code to be modular with engine/API endpoint constants isolated at the top of the file, so they can point it at their own backend generation server with a one-line change. Confidence: 0.85
 - Persists client-side app state in localStorage (generation history, chat threads, sidebar titles) so a page refresh restores everything. Confidence: 0.7
+- Prefers client-side state saved immediately on submit — before any async/API work runs — rather than only after success, so entries persist even when the operation fails; update the saved entry in place once the real outcome (video URL or error) is known. Confidence: 0.7
+- For chat/prompt inputs, wants a large multi-line textarea (e.g. min-height ~100px) where Enter submits and Shift+Enter inserts a newline. Confidence: 0.8
+- Prefers text-only sidebar/history list entries — no thumbnail icons; titles come from the first 2–3 meaningful words of the prompt, skipping tokens containing digits or symbols (e.g. "9:16"). Confidence: 0.7
+- Keep edits tightly scoped to the specific files the user names (e.g. "only app.js and index.html"); do not scan or read the whole project folder or unrelated files — repeated full-project file reads after a correction is a hard no ("read 25 files band karo, sirf 1-2 files fix karo"). Confidence: 0.9
+- Wants app code to be 100% dynamic and driven by user input — no hardcoded demo/sample/local test file references or fake fallback paths (e.g. fallback to a bundled "podcast.mp4" or placeholder thumbnail URLs); after the user deletes local test assets, purge all code references to them ("kisi bhi purani local test file ka link code mein nahi bachna chahiye"). Confidence: 0.85
+- Communicates in Roman Hindi/Urdu (Hinglish); reply in the same Hinglish style rather than formal English. Confidence: 0.8
+- The site is deployed to Vercel from GitHub (live URL like scalereach-ai-vercel.app); local file edits don't appear on the live site until changes are committed and pushed. When the user reports something "not changed" based on a screenshot, first determine whether they're looking at the deployed site or local files before assuming the edit failed. Confidence: 0.75
