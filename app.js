@@ -4033,11 +4033,6 @@ class ScaleReachFullApp {
     if (certTabBadges) {
       certTabBadges.addEventListener('click', () => activateCertTab('badges'));
     }
-
-    const backBtn = document.getElementById('backToHomeFromCertBtn');
-    if (backBtn) {
-      backBtn.addEventListener('click', () => this.showHomeScreen());
-    }
   }
 
   showStudioView() {

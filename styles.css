@@ -4524,6 +4524,26 @@ input:checked + .toggle-slider:before { transform: translateX(20px); }
 }
 
 /* ===== Certificate & Badges Screen ===== */
+#certificateBadgesView {
+  min-height: calc(100vh - 130px);
+  display: flex;
+  flex-direction: column;
+}
+
+#certificateBadgesView .cert-tabs-bar {
+  margin-top: 0.6rem;
+}
+
+#certificateBadgesView .cert-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+#certificateBadgesView .cert-panel.hidden {
+  display: none !important;
+}
+
 .cert-tabs-bar {
   display: flex;
   justify-content: center;
